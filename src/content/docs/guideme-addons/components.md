@@ -1,6 +1,6 @@
 ---
 title: Components
-description: Card, Grid, Callout, Button, Steps, Progress, Carousel, Code, ItemStats and Locked, for pages that read like a website.
+description: Card, Grid, Callout, Button, Audio, Steps, Progress, Carousel, Code, ItemStats and Locked, for pages that read like a website.
 sidebar:
   order: 6
 ---
@@ -78,6 +78,24 @@ A button is a link drawn as a button. It works on its own line or inside a sente
 | `textColor` | Colour of the label | white |
 
 A web address opens Minecraft's usual "open this link?" screen first.
+
+## Audio
+
+`Audio` is a button that plays a sound. A second click stops it, and so does leaving the page. With no text inside it, the button is just the play icon, so it fits in a line of text.
+
+```
+<Audio sound="minecraft:music_disc.cat">Play "cat"</Audio>
+Listen to a villager <Audio sound="minecraft:entity.villager.ambient" />
+```
+
+| Attribute | Value | Default |
+|---|---|---|
+| `sound` | A sound id from any `sounds.json` | required |
+| `volume` | Loudness, from `0` | `1` |
+| `pitch` | Playback speed and pitch, above `0` | `1` |
+| `textColor` | Colour of the label and the play icon | white |
+
+It also takes every `Box` attribute, the same as `Button`. `sound` takes any sound named in a `sounds.json`, from the game, a mod or a resource pack. To play your own `.ogg`, put it in a resource pack or `kubejs/assets` with a `sounds.json` that names it, and use that name. A sound id that no `sounds.json` names shows a red error.
 
 ## Steps
 
@@ -237,5 +255,22 @@ The `mode` picks what the player sees while it is locked:
 In the `spoiler` and `obfuscate` modes, hovering the section shows the hint, and nothing inside it can be hovered or clicked. Without a `hint`, a stage section says "Keep progressing to unlock this", so the stage's name stays a secret.
 
 A locked section opens as soon as the player gains the stage or advancement, even with the page already open.
+
+### Locking a whole page
+
+A `locked` key in a page's frontmatter locks the whole page. Until it unlocks, the page is left out of the navigation menu, `SubPages`, `PageNav`, `Breadcrumbs` and every search: the guide's own, the all-guides search and the JEI search. The pages under it in the menu are hidden with it. A link that still points at it opens the locked box in place of the page.
+
+```
+---
+navigation:
+  title: The End
+  parent: progression.md
+locked:
+  advancement: minecraft:story/enter_the_end
+  hint: Reach the End to read this page.
+---
+```
+
+`locked` takes the same `advancement`, `stage` and `hint` as the tag, and with both an advancement and a stage the player needs both. A `locked` key with neither, or with an id that isn't valid, shows a red error at the top of the page and leaves the page unlocked. `/gmaddons check` reads locked pages as if they were open, so it still finds their errors.
 
 `spoiler` and `obfuscate` cover the content on screen but still build it into the page. `box` and `hidden` leave it out of the page altogether.
