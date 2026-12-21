@@ -1,0 +1,21 @@
+---
+title: Rylex's Mods
+description: Documentation for Rylex's Minecraft mods for NeoForge.
+template: splash
+hero:
+  tagline: Documentation for every mod, one page per feature.
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import { existsSync } from 'node:fs';
+import mods from '../../mods.json';
+
+<CardGrid>
+	{mods.map((mod) => (
+		<LinkCard
+			title={mod.name}
+			description={mod.pitch}
+			href={existsSync(`src/content/docs/${mod.slug}`) ? `/${mod.slug}/` : `https://github.com/LegendaryRylex/${mod.repo}`}
+		/>
+	))}
+</CardGrid>

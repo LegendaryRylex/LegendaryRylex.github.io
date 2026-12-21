@@ -1,0 +1,214 @@
+---
+title: Components
+description: Card, Grid, Callout, Button, Steps, Progress, Carousel, Code, ItemStats and Locked, for pages that read like a website.
+sidebar:
+  order: 6
+---
+
+These tags build the pieces a website page is made of. Each one takes every `Box` attribute as well as its own, so padding, margins, borders and backgrounds work on all of them.
+
+## Card and Grid
+
+A card is a bordered panel with an optional picture, item icon and title. Give it an `href` and the whole card becomes a link, with its border lit up while the mouse is on it. A grid lays cards, or any blocks, out in equal columns. Every card in a row gets the same height.
+
+![Card and Grid](/media/guideme-addons/card-grid-tag.webp)
+
+```
+<Grid columns="3" minWidth="110">
+<Card title="Boxes" icon="minecraft:chest" href="box.md">
+Padding, borders and backgrounds.
+</Card>
+<Card title="Tabs" icon="minecraft:bookshelf" href="tabs.md">
+One section at a time.
+</Card>
+</Grid>
+```
+
+| `Card` attribute | Value | Default |
+|---|---|---|
+| `title` | Bold text at the top | none |
+| `icon` | An item id shown before the title | none |
+| `image` | A picture across the top of the card | none |
+| `href` | A page, `page.md#heading`, or a web address | none |
+| `innerPadding` | Padding around the title and text | `6` |
+
+| `Grid` attribute | Value | Default |
+|---|---|---|
+| `columns` | Number of columns | `3` |
+| `minWidth` | Narrowest a column may get. A narrow window uses fewer columns | none |
+| `gap` | Space between cells | `6` |
+| `rowGap` | Space between rows | same as `gap` |
+| `equalHeight` | `{false}` lets each card keep its own height | `{true}` |
+
+## Callout
+
+A callout marks a note, a tip, a warning or a danger with a coloured bar down its left side, a tint, an item icon and a title.
+
+![Callout](/media/guideme-addons/callout-tag.webp)
+
+```
+<Callout type="warning" title="Mind the lava">
+The title can be anything.
+</Callout>
+```
+
+| Attribute | Value | Default |
+|---|---|---|
+| `type` | `note`, `tip`, `warning` or `danger` | `note` |
+| `title` | The title. `title=""` hides it | the type's name |
+| `icon` | An item id, or `none` | a book, glowstone dust, gunpowder or TNT |
+| `color` | Colour of the bar, title and tint | blue, green, orange or red |
+| `collapsible` | Click the title to close and open the callout | off |
+| `collapsed` | Starts closed. Implies `collapsible` | off |
+
+## Button
+
+A button is a link drawn as a button. It works on its own line or inside a sentence.
+
+![Button and Badge](/media/guideme-addons/button-badge-tag.webp)
+
+```
+<Button href="card.md" icon="minecraft:item_frame">See cards</Button>
+```
+
+| Attribute | Value | Default |
+|---|---|---|
+| `href` | A page, `page.md#heading`, or a web address | required |
+| `icon` | An item id shown before the label | none |
+| `textColor` | Colour of the label | white |
+
+A web address opens Minecraft's usual "open this link?" screen first.
+
+## Steps
+
+Steps number a sequence and join the numbers with a line, for setup guides and timelines.
+
+![Steps](/media/guideme-addons/steps-tag.webp)
+
+```
+<Steps>
+<Step title="Gather wood">
+Punch a few trees.
+</Step>
+<Step title="Make a crafting table">
+Four planks in a square.
+</Step>
+</Steps>
+```
+
+| `Steps` attribute | Value | Default |
+|---|---|---|
+| `accent` | Colour of the markers | the link colour |
+| `markerText` | Colour of the numbers | white |
+| `lineColor` | Colour of the joining line | the table border colour |
+| `gap` | Space between steps | `8` |
+
+| `Step` attribute | Value | Default |
+|---|---|---|
+| `title` | Bold text beside the marker | none |
+| `marker` | Text in the marker | the step's number |
+
+## Progress
+
+A progress bar shows a value against a maximum.
+
+![Progress](/media/guideme-addons/progress-tag.webp)
+
+```
+<Progress value="70" label="70%" />
+<Progress value="3" max="5" color="#FFE0A030" height="6" />
+```
+
+| Attribute | Value | Default |
+|---|---|---|
+| `value` | How much is filled | `0` |
+| `max` | The full amount | `100` |
+| `label` | Text in the middle of the bar | none |
+| `color` | Colour of the filled part | green |
+| `trackColor` | Colour of the empty part | faint white |
+| `textColor` | Colour of the label | white |
+| `height` | Height of the bar | `10` |
+
+## Carousel
+
+A carousel shows one slide at a time, with arrows and a dot for each slide below it. With `interval` set it moves on by itself, and stops while the mouse is over it.
+
+![Carousel](/media/guideme-addons/carousel-tag.webp)
+
+```
+<Carousel interval="5">
+<Slide>
+The first slide.
+</Slide>
+<Slide>
+The second slide.
+</Slide>
+</Carousel>
+```
+
+| Attribute | Value | Default |
+|---|---|---|
+| `interval` | Seconds before it moves to the next slide by itself | off |
+| `accent` | Colour of the current slide's dot | the link colour |
+
+## Code
+
+Wrap a fenced code block in `Code` to give it a dark panel, a title and a Copy button that puts the code on the clipboard. Long lines wrap cleanly at the edge of the page, which a plain fence in GuideMe 21.1.22 does not do.
+
+![Code](/media/guideme-addons/code-tag.webp)
+
+````
+<Code title="recipes.js">
+```js
+ServerEvents.recipes(event => {
+  event.remove({ output: 'minecraft:stick' })
+})
+```
+</Code>
+````
+
+| Attribute | Value | Default |
+|---|---|---|
+| `title` | Text in the header | the fence's language, such as `js` |
+| `background` | Panel colour | dark grey |
+| `textColor` | Colour of the code | light grey |
+
+## ItemStats
+
+`ItemStats` shows an item's numbers in a small table, read from the game itself, so they stay right when a mod or a pack changes them. Each row only shows when it applies: stack size for every item, durability for tools and armour, hunger and saturation for food, fuel for items that burn (with how many items they smelt), and hardness, blast resistance, tool and light level for blocks.
+
+![ItemStats](/media/guideme-addons/item-stats-tag.webp)
+
+```
+<ItemStats item="minecraft:obsidian" />
+```
+
+| Attribute | Value | Default |
+|---|---|---|
+| `item` | The item id | required |
+| `title` | Text in the header. `title=""` hides the header | the item's name |
+| `fullWidth` | Stretch the table across the page | off |
+
+The Tool row names the tool that mines the block fastest, and when the block needs a tool to drop anything, the lowest tier that works, such as "Iron Pickaxe or better".
+
+## Locked
+
+`Locked` hides part of a page until the player has an advancement. Until then a box shows the advancement's icon and name, and hovering it shows the advancement's description.
+
+![Locked](/media/guideme-addons/locked-tag.webp)
+
+```
+<Locked advancement="minecraft:end/kill_dragon">
+You have freed the End, so this text shows.
+</Locked>
+```
+
+| Attribute | Value | Default |
+|---|---|---|
+| `advancement` | The advancement id | required |
+| `hint` | Text shown in place of the advancement's name | the advancement's name |
+| `hidden` | Show nothing at all while locked | off |
+
+It also takes every `Box` attribute. An advancement the player has not seen yet, or a hidden one, shows as "an advancement you haven't found yet", so its name stays a secret. The check runs when the page opens, and text inside `Locked` is never found by the guide's search.
+
+Use an advancement that has a display, an icon and a title. The server never sends the player an advancement without one, so `Locked` can't see it done and stays locked.
