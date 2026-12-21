@@ -1,0 +1,23 @@
+---
+title: GuideMe Recipes
+description: Teaches GuideMe how to draw recipes from other mods.
+sidebar:
+  label: Overview
+  order: 1
+---
+
+import { CardGrid, LinkCard, LinkButton } from '@astrojs/starlight/components';
+
+GuideMe Recipes teaches GuideMe how to draw recipes from other mods. GuideMe builds guide books inside the game, and a page can place a recipe in its text. On its own GuideMe only understands vanilla recipes, so a modded recipe shows a notice that no handler was found. This mod supplies those handlers. It runs on NeoForge for Minecraft 1.21.1 and 26.1.2.
+
+<LinkButton href="https://www.curseforge.com/projects/1722328">CurseForge</LinkButton> <LinkButton href="https://github.com/LegendaryRylex/gmrecipes" variant="secondary">GitHub</LinkButton>
+
+![Create recipes in a guide](/media/guideme-recipe-compat/01-create.webp)
+
+Install it alongside GuideMe and the recipes start drawing. On 26.1.2 it is also needed on the server, since the server only sends recipes to a client that asks for them.
+
+<CardGrid>
+	<LinkCard title="Supported mods" description="Every mod whose recipe types are drawn, per Minecraft version." href="/guideme-recipe-compat/supported-mods/" />
+	<LinkCard title="For guide authors" description="The Recipe and RecipeFor tags, their attributes and the examples guide." href="/guideme-recipe-compat/guide-authors/" />
+	<LinkCard title="Settings and optional mods" description="The client config and what JEI adds." href="/guideme-recipe-compat/settings/" />
+</CardGrid>
