@@ -1,0 +1,32 @@
+---
+title: Not Enough Patterns
+description: Autocrafting patterns for the machines AE2's pattern providers can't drive on their own.
+sidebar:
+  label: Overview
+  order: 1
+---
+
+import { CardGrid, LinkCard, LinkButton } from '@astrojs/starlight/components';
+
+Not Enough Patterns (NEP) is an addon for Applied Energistics 2 that adds autocrafting patterns for machines a pattern provider can't drive on its own. A provider only copes with machines shaped like a furnace, with items in and items out. NEP teaches it the rest, so every integration is one ordinary autocrafting step: encode a pattern, put it in a provider, and the network runs the machine. It runs on NeoForge for Minecraft 1.21.1 and 26.1.2.
+
+<LinkButton href="https://www.curseforge.com/minecraft/mc-mods/not-enough-patterns">CurseForge</LinkButton> <LinkButton href="https://github.com/LegendaryRylex/not-enough-patterns" variant="secondary">GitHub</LinkButton>
+
+![Tech matrices on one network](/media/not-enough-patterns/tech-all-01-matrices-one-network.webp)
+
+Minecraft 1.21.1 has the full set of integrations. Minecraft 26.1.2 has Apothic Enchanting, Mystical Agriculture, Occultism and Oritech, plus the Import Card, Machine Hub, Linker and Pattern Decoder. Each page says which version a feature belongs to.
+
+<CardGrid>
+	<LinkCard title="Getting started" description="How patterns are encoded, the Import Card, the Pattern Decoder and pattern conversion." href="/not-enough-patterns/getting-started/" />
+	<LinkCard title="Machine Hub" description="One inventory in front of a multiblock whose hatches are separate blocks, and the Linker." href="/not-enough-patterns/machine-hub/" />
+	<LinkCard title="Matrices" description="The one-block machines, their Cores and Modules, and the Matrix Assembler that builds them." href="/not-enough-patterns/matrices/" />
+	<LinkCard title="Create" description="Mechanical Crafting, Deploying, Filling and Sequenced Assembly." href="/not-enough-patterns/create/" />
+	<LinkCard title="Tech machines" description="Actually Additions, Compact Crafting, Draconic Evolution and Oritech." href="/not-enough-patterns/tech-mods/" />
+	<LinkCard title="PneumaticCraft" description="Thermopneumatic, Fluid Mixing, Refining, Pressure Chamber, Assembly Line, Amadron and the Pressure Matrix." href="/not-enough-patterns/pneumaticcraft/" />
+	<LinkCard title="More tech mods" description="Mekanism, Immersive Engineering, Ender IO, Hephaestus Forge and the rest of the 1.21.1 integrations." href="/not-enough-patterns/tech-addons/" />
+	<LinkCard title="Malum" description="Spirit Infusion, Spirit Focusing, Runeworking and the Focused Spirit Matrix." href="/not-enough-patterns/malum/" />
+	<LinkCard title="Ars Nouveau" description="Enchanting Apparatus, Imbuement Chamber, the Arcane Enchanting Matrix, Arcane Lectern and Ritual Conductor." href="/not-enough-patterns/ars-nouveau/" />
+	<LinkCard title="More magic mods" description="Mystical Agriculture, Occultism, Apothic Enchanting, Enchanted and Iron's Spells 'n Spellbooks." href="/not-enough-patterns/magic-mods/" />
+	<LinkCard title="AE2 add-ons and other mods" description="Pattern providers, terminals, recipe viewers and the other mods NEP works with." href="/not-enough-patterns/ae2-integration/" />
+	<LinkCard title="Settings" description="The config files, the Module switches and the general options." href="/not-enough-patterns/settings/" />
+</CardGrid>
