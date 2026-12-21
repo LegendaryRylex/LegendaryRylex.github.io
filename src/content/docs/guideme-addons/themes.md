@@ -1,11 +1,11 @@
 ---
 title: Themes
-description: A theme.json of named styles that sets a page's background, text colour, reading width and default tag attributes.
+description: A theme.json of named styles that sets a page's background, text colour, reading width, recipe boxes and default tag attributes.
 sidebar:
   order: 8
 ---
 
-A theme file gives whole pages one look: a background, a text colour, a centred reading column, and default attributes for any GuideMe Addons tag.
+A theme file gives whole pages one look: a background, a text colour, a centred reading column, recipe boxes to match, and default attributes for any GuideMe Addons tag.
 
 ![Themes](/media/guideme-addons/themes-tag.webp)
 
@@ -53,6 +53,29 @@ A page with no `Style` tag gets the first style in the file. With no file at all
 | `padding` | 1 to 4 numbers around the page content |
 
 The page title stays in GuideMe's title bar above the column. The page background stays still while the page scrolls, except a repeated image, which scrolls with the text.
+
+## Recipe boxes
+
+A style's `recipe` object restyles every recipe box on the pages that use it. That covers GuideMe's own crafting, smelting and smithing boxes, and the modded recipes [GuideMe Recipe Compat](/guideme-recipe-compat/) draws, JEI drawings included.
+
+![Themed recipe boxes](/media/guideme-addons/theme-recipe-box.webp)
+
+```json
+"recipe": { "background": "#FF222631", "border": "1 #FF4A5266", "color": "#FFD8DCE6" }
+```
+
+| Setting | Value |
+|---|---|
+| `background` | A colour behind the box |
+| `gradient` | Two or more colours, as on a [Box](/guideme-addons/layout/#box) |
+| `backgroundImage`, `backgroundSprite` | An image or game sprite behind the box |
+| `backgroundRepeat`, `backgroundSize`, `backgroundPosition` | How the image fills the box, as on a Box |
+| `border` | A width and a colour, like `1 #FF4A5266` |
+| `color` | The colour of the box's title and labels |
+
+A `recipe` object with no `background`, `gradient` or image keeps GuideMe's own light panel: `border` draws a frame around it and `color` changes the text. A Box with `panel` takes the same look, so hand-made panels match the recipes beside them.
+
+JEI draws its own background and text inside its drawings, so the theme only changes the panel around them.
 
 ## Tag defaults
 

@@ -193,7 +193,7 @@ The Tool row names the tool that mines the block fastest, and when the block nee
 
 ## Locked
 
-`Locked` hides part of a page until the player has an advancement. Until then a box shows the advancement's icon and name, and hovering it shows the advancement's description.
+`Locked` hides part of a page until the player has an advancement or a stage. Until then a box shows the advancement's icon and name, and hovering it shows the advancement's description.
 
 ![Locked](/media/guideme-addons/locked-tag.webp)
 
@@ -205,10 +205,37 @@ You have freed the End, so this text shows.
 
 | Attribute | Value | Default |
 |---|---|---|
-| `advancement` | The advancement id | required |
-| `hint` | Text shown in place of the advancement's name | the advancement's name |
-| `hidden` | Show nothing at all while locked | off |
+| `advancement` | The advancement id | one of `advancement` or `stage` |
+| `stage` | A KubeJS player stage or an FTB Teams team stage | one of `advancement` or `stage` |
+| `mode` | What shows while locked: `box`, `spoiler`, `obfuscate` or `hidden` | `box` |
+| `hint` | Text shown in place of the whole "Unlocks with..." line, and on hover in the `spoiler` and `obfuscate` modes | "Unlocks with the advancement" and its name, or "Keep progressing to unlock this" for a stage |
+| `hidden` | Same as `mode="hidden"` | off |
 
-It also takes every `Box` attribute. An advancement the player has not seen yet, or a hidden one, shows as "an advancement you haven't found yet", so its name stays a secret. The check runs when the page opens, and text inside `Locked` is never found by the guide's search.
+It also takes every `Box` attribute. An advancement the player has not seen yet, or a hidden one, shows as "an advancement you haven't found yet", so its name stays a secret. Text inside `Locked` is never found by the guide's search.
 
 Use an advancement that has a display, an icon and a title. The server never sends the player an advancement without one, so `Locked` can't see it done and stays locked.
+
+### Stages
+
+`stage` gates a section on a game stage instead. It reads KubeJS player stages and FTB Teams team stages (on 1.21.1, FTB Teams 2101.1.8 or newer), and opens when either has the stage. With neither mod installed it stays locked. Give it both `stage` and `advancement` and the player needs both.
+
+```
+<Locked stage="nether_access" mode="obfuscate" hint="Reach the Nether to read this">
+Blaze rods come from blazes in nether fortresses.
+</Locked>
+```
+
+The `mode` picks what the player sees while it is locked:
+
+| Mode | Shows |
+|---|---|
+| `box` | The locked box with the hint |
+| `spoiler` | A dark cover the size of the hidden content. It can't be clicked open |
+| `obfuscate` | The content laid out as usual, with its text scrambled and every item, picture and scene blanked out |
+| `hidden` | Nothing |
+
+In the `spoiler` and `obfuscate` modes, hovering the section shows the hint, and nothing inside it can be hovered or clicked. Without a `hint`, a stage section says "Keep progressing to unlock this", so the stage's name stays a secret.
+
+A locked section opens as soon as the player gains the stage or advancement, even with the page already open.
+
+`spoiler` and `obfuscate` cover the content on screen but still build it into the page. `box` and `hidden` leave it out of the page altogether.
