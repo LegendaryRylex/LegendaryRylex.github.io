@@ -11,6 +11,7 @@ export default defineConfig({
 		starlight({
 			title: "Rylex's Mods",
 			customCss: ['./src/styles/theme.css'],
+			head: [{ tag: 'script', content: readFileSync(new URL('./src/scripts/zoom.js', import.meta.url), 'utf8') }],
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/LegendaryRylex' }],
 			sidebar: documented.map((mod) => ({
 				label: mod.name,

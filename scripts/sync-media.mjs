@@ -16,11 +16,14 @@ for (const mod of mods) {
 	mkdirSync(target, { recursive: true });
 	for (const file of readdirSync(source)) {
 		if (!/\.(png|jpe?g)$/i.test(file)) continue;
-		await sharp(join(source, file))
+		const image = sharp(join(source, file));
+		await image.clone()
 			.resize({ width: maxWidth, withoutEnlargement: true })
 			.webp({ quality: 86 })
 			.toFile(join(target, `${parse(file).name}.webp`));
 		written++;
+		mkdirSync(join(target, 'full'), { recursive: true });
+		await image.clone().webp({ quality: 90 }).toFile(join(target, 'full', `${parse(file).name}.webp`));
 	}
 	for (const file of readdirSync(source)) {
 		if (!/\.gif$/i.test(file)) continue;

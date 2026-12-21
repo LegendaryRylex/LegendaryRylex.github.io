@@ -27,3 +27,55 @@
 	image-rendering: pixelated;
 	border: none;
 }
+
+.sl-markdown-content a.zoom {
+	display: inline-block;
+	cursor: zoom-in;
+}
+
+.sl-markdown-content a.zoom:hover img {
+	border-color: var(--sl-color-accent);
+}
+
+dialog.zoom-view {
+	max-width: none;
+	max-height: none;
+	width: 100vw;
+	height: 100vh;
+	margin: 0;
+	padding: 0;
+	border: none;
+	background: transparent;
+	display: grid;
+	place-items: center;
+	overflow: auto;
+	cursor: zoom-out;
+}
+
+dialog.zoom-view:not([open]) {
+	display: none;
+}
+
+dialog.zoom-view::backdrop {
+	background: rgb(0 0 0 / 0.85);
+}
+
+dialog.zoom-view img {
+	max-width: 98vw;
+	max-height: 98vh;
+	object-fit: contain;
+}
+
+dialog.zoom-view:not(.actual) img {
+	cursor: zoom-in;
+}
+
+dialog.zoom-view.actual {
+	place-items: start;
+}
+
+dialog.zoom-view.actual img {
+	max-width: none;
+	max-height: none;
+	margin: auto;
+}
