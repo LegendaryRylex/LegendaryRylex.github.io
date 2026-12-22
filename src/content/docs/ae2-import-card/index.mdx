@@ -1,20 +1,57 @@
 ---
 title: AE2 Import Card
 description: An upgrade card that lets a Pattern Provider collect its own results.
-sidebar:
-  label: Overview
-  order: 1
 ---
 
-import { CardGrid, LinkCard, LinkButton } from '@astrojs/starlight/components';
+import { LinkButton } from '@astrojs/starlight/components';
 
-AE2 Import Card adds an upgrade card for Applied Energistics 2. Slot it into a Pattern Provider and the Provider pulls its own results back into the network. It runs on NeoForge for Minecraft 1.21.1 and 26.1.2, and it needs Applied Energistics 2.
+AE2 Import Card adds an upgrade card for Applied Energistics 2. Some machines finish a craft and keep the output in their own inventory instead of pushing it back into the network. Put an Import Card in the Pattern Provider that feeds such a machine and the Provider collects those results itself, so the job completes without an extra import bus or pipe. It runs on NeoForge for Minecraft 1.21.1 and 26.1.2, and it needs Applied Energistics 2.
 
 <LinkButton href="https://www.curseforge.com/projects/1744793">CurseForge</LinkButton> <LinkButton href="https://github.com/LegendaryRylex/ae2importcard" variant="secondary">GitHub</LinkButton>
 
 ![Pattern Providers on smelting machines](/media/ae2-import-card/01-smelting-bay.webp)
 
-<CardGrid>
-	<LinkCard title="The Import Card" description="Crafting, how the card collects results, cancelled jobs and the providers it works in." href="/ae2-import-card/import-card/" />
-	<LinkCard title="Settings and optional mods" description="The grace period setting and the mods the card adds support for." href="/ae2-import-card/settings/" />
-</CardGrid>
+## Crafting and using it
+
+The Import Card is a shapeless recipe: one Advanced Card and one Crafting Unit. The recipe is not registered when Not Enough Patterns is installed, since that mod ships its own Import Card (see [Optional mods](#optional-mods)).
+
+Open a Pattern Provider and put the card in its upgrade slot. Each Provider takes one card. The card has no settings of its own. The card's page in the AE2 guide covers the same ground as this page.
+
+![Import Card in the Pattern Provider](/media/ae2-import-card/02-provider-gui.webp)
+
+## What it collects
+
+The Provider remembers which pattern it dispatched, what it is still owed and which side it sent the pattern to.
+
+- It collects only those results, from that side, up to the amount it is still waiting for.
+- Ingredients staged in the same inventory for the next step are left alone.
+- Other Providers' results are left alone. Two Providers working the same block never take each other's items.
+
+Results are credited to the job that asked for them because the Provider that pushed is the Provider that collects.
+
+## Cancelled jobs
+
+When you cancel a job, the card keeps collecting for a short grace period, so results already in flight come back to the network. Each side collects its own, so a Provider feeding several machines gets one back from each.
+
+The grace period is 200 ticks by default. It restarts every time the card collects something, and it starts only once the job has ended. While a job is running, the card waits for its results however long they take.
+
+**Import Card Grace (Ticks)** (`importCardGrace`, in the server config) sets the length: default 200, range 0 to 24000. 0 gives a cancelled job a single collection attempt and nothing more.
+
+## Where it works
+
+The card fits AE2's own Pattern Provider, as a block and as a cable part. It also fits the providers other mods add. The card's tooltip lists the providers it works in.
+
+![Supported pattern providers](/media/ae2-import-card/03-card-tooltip.webp)
+
+- Advanced AE: the Advanced and Small Advanced Pattern Providers.
+- ExtendedAE: the Extended Pattern Provider.
+
+![ExtendedAE Pattern Provider](/media/ae2-import-card/04-extendedae-provider.webp)
+
+:::note[Only on Minecraft 1.21.1]
+The card also fits Expanded AE's Expanded Pattern Provider, MEGA Cells' MEGA Pattern Provider, Applied Create's Andesite and Brass Pattern Providers and the AE2 Draconic Fusion Autocrafter's ME Draconic Pattern Provider. The Draconic provider hands its jobs to a Fusion Crafting Core instead of an adjacent machine, so the card collects the finished result straight out of the core.
+:::
+
+## Optional mods
+
+**Not Enough Patterns** ships the same card. With both installed, AE2 Import Card stands aside: it registers no item or recipe and applies none of its changes. Cards already installed in providers and imports still pending carry over when either mod is added or removed.

@@ -1,12 +1,9 @@
 ---
 title: Integrated Matter Values
 description: Replication matter values on items in Integrated Terminals storage terminals.
-sidebar:
-  label: Overview
-  order: 1
 ---
 
-import { CardGrid, LinkCard, LinkButton } from '@astrojs/starlight/components';
+import { LinkButton } from '@astrojs/starlight/components';
 
 Integrated Matter Values shows Replication matter values on items in Integrated Terminals storage terminals. It runs on NeoForge for Minecraft 1.21.1 and 26.1.2.
 
@@ -14,7 +11,25 @@ Integrated Matter Values shows Replication matter values on items in Integrated 
 
 ![Matter values on a Gold Ingot](/media/integrated-matter-values/01-terminal-gold-ingot.webp)
 
-<CardGrid>
-	<LinkCard title="Matter values" description="What the tooltip shows and how to read it." href="/integrated-matter-values/matter-values/" />
-	<LinkCard title="Settings" description="Require Shift and Exact Values." href="/integrated-matter-values/settings/" />
-</CardGrid>
+## The tooltip
+
+Hover an item in an Integrated Terminals Storage Terminal and its Replication matter values appear under the tooltip. They are the same pills the Replication terminal shows.
+
+![Matter values on a Blaze Rod](/media/integrated-matter-values/02-terminal-blaze-rod.webp)
+
+![Matter values on a Blaze Rod, close up](/media/integrated-matter-values/02b-terminal-blaze-rod-detail.webp)
+
+![Matter values on a Gold Ingot, close up](/media/integrated-matter-values/01b-terminal-gold-ingot-detail.webp)
+
+## Settings
+
+Both options are in `config/integratedmattervalues-client.toml`, and in the mod's config screen. Both are off by default.
+
+- **Require Shift** (`require_shift`): Only shows matter values in Integrated Terminals while you hold Shift. A hint line shows otherwise.
+- **Exact Values** (`exact_values`): Shows matter values below 1000 with up to two decimals, such as 0.25, instead of rounding them up to a whole number. It applies to every Replication matter tooltip, not only Integrated Terminals.
+
+## Requirements
+
+The mod needs Integrated Terminals and Replication. It runs on the client only, so servers do not need it.
+
+![Storage setup room](/media/integrated-matter-values/03-terminal-setup-room.webp)

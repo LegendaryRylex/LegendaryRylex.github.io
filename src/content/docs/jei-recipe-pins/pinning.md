@@ -25,7 +25,7 @@ You can pin three recipes at once by default. Pinning one more unpins the oldest
 
 A show/hide button hides every pin without unpinning them. It sits in the bottom left corner beside JEI's buttons when there is room, and beside the open GUI otherwise. With NEI Features for JEI installed on 1.21.1, it sits after that mod's buttons.
 
-The Show/Hide Pinned Recipes key does the same, and so does `/jeirecipepins toggle`. See [Keybinds](/jei-recipe-pins/keybinds/).
+The Show/Hide Pinned Recipes key does the same, and so does `/jeirecipepins toggle`. See [Keybinds](/jei-recipe-pins/settings/#keybinds).
 
 ## In the world
 
