@@ -223,7 +223,8 @@ You have freed the End, so this text shows.
 
 | Attribute | Value | Default |
 |---|---|---|
-| `advancement` | The advancement id | one of `advancement` or `stage` |
+| `advancement` | One advancement id, or several with commas between them | one of `advancement` or `stage` |
+| `require` | With several advancements, `all` or `any` of them | `all` |
 | `stage` | A KubeJS player stage or an FTB Teams team stage | one of `advancement` or `stage` |
 | `mode` | What shows while locked: `box`, `spoiler`, `obfuscate` or `hidden` | `box` |
 | `hint` | Text shown in place of the whole "Unlocks with..." line, and on hover in the `spoiler` and `obfuscate` modes | "Unlocks with the advancement" and its name, or "Keep progressing to unlock this" for a stage |
@@ -231,7 +232,21 @@ You have freed the End, so this text shows.
 
 It also takes every `Box` attribute. An advancement the player has not seen yet, or a hidden one, shows as "an advancement you haven't found yet", so its name stays a secret. Text inside `Locked` is never found by the guide's search.
 
-Use an advancement that has a display, an icon and a title. The server never sends the player an advancement without one, so `Locked` can't see it done and stays locked.
+### Several advancements
+
+List the ids with commas between them. The player needs all of them, or just one with `require="any"`. The box names the ones still missing, and hovering it shows their descriptions.
+
+```
+<Locked advancement="minecraft:nether/find_bastion, minecraft:nether/find_fortress" require="any">
+You have found a bastion or a fortress.
+</Locked>
+```
+
+`require` only covers the advancements. A `stage` on the same tag is always needed too.
+
+### Advancements without a display
+
+An advancement with no `display` block, such as a trigger a pack uses behind the scenes, works like any other. It has no name to show, so the box says it unlocks with "an advancement you haven't found yet". Give the tag a `hint` to say something better.
 
 ### Stages
 
@@ -271,6 +286,16 @@ locked:
 ---
 ```
 
-`locked` takes the same `advancement`, `stage` and `hint` as the tag, and with both an advancement and a stage the player needs both. A `locked` key with neither, or with an id that isn't valid, shows a red error at the top of the page and leaves the page unlocked. `/gmaddons check` reads locked pages as if they were open, so it still finds their errors.
+`locked` takes the same `advancement`, `require`, `stage` and `hint` as the tag, and with both an advancement and a stage the player needs both. `advancement` can also be a YAML list:
+
+```
+locked:
+  advancement:
+    - minecraft:story/mine_diamond
+    - minecraft:story/enter_the_end
+  require: any
+```
+
+A `locked` key with neither an advancement nor a stage, or with an id that isn't valid, shows a red error at the top of the page and leaves the page unlocked. `/gmaddons check` reads locked pages as if they were open, so it still finds their errors.
 
 `spoiler` and `obfuscate` cover the content on screen but still build it into the page. `box` and `hidden` leave it out of the page altogether.
