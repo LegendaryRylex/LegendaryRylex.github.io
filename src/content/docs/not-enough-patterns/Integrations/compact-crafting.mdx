@@ -1,0 +1,66 @@
+---
+title: Compact Crafting
+description: Automate miniaturization crafting with a Miniaturization Controller on a projector field, or on its own with a quantum field upgrade.
+sidebar:
+  order: 24
+  badge:
+    text: "1.21.1"
+    variant: note
+tableOfContents:
+  maxHeadingLevel: 2
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+The Miniaturization Controller automates miniaturization crafting. It drives a projector field you built, or runs the craft by itself with a quantum field upgrade. The Controller is an ME machine, so it needs no Import Card. See [Matrices](/not-enough-patterns/matrices/) for what Matrices share.
+
+![Miniaturization with Compact Crafting](/media/not-enough-patterns/tech-compactcrafting-01-miniaturization-field.webp)
+
+## Miniaturization Controller
+
+On a craft, the Controller places the recipe's blocks into the field a block a tick, stacked from the bottom up. Once the field matches the recipe, it drops the catalyst in as a loose item, the field runs the recipe's crafting time, and the Controller pulls the result back in. If the field refuses the layout, the blocks are taken back and the ingredients return to the buffer.
+
+### Setup
+
+<Steps>
+
+1. Build the projector field as usual, then place the Controller so it touches one of the four projectors on any face. That contact binds it, and the projector's block state gives the field's size and facing. There is no field size ceiling, because the field is real.
+2. Put a Pattern Provider against any other face and fill it with Miniaturization Patterns. It needs no Import Card.
+3. Never wire redstone into the Controller. A signal reaching a projector switches the whole field off and cancels the craft.
+
+</Steps>
+
+The Controller refuses patterns while it has no field and no quantum field upgrade.
+
+### Upgrades
+
+Upgrade slots sit in the tab to the left of the screen, one slot per kind. Each kind can be switched off in the config.
+
+| Upgrade | Effect |
+|---|---|
+| Miniaturization Speed Upgrade | Multiplies the craft time by 0.8 per upgrade, compounding, up to 4 |
+| Miniaturization Placer Upgrade | Multiplies the blocks placed per tick by 2.0 per upgrade, compounding, up to 4 |
+| Miniaturization Quantum Field Upgrade | Crafts without a field |
+
+All three upgrades are made in Compact Crafting's own miniaturization field with a Controller Circuit as the catalyst. The quantum field upgrade needs a 7x7x7 field, the other two a 3x3x3 one. A quantum craft takes the recipe's crafting time scaled by the Miniaturization Matrix craft time option, and speed upgrades shorten it too. Recipes above the maximum field size in the config are refused while the quantum upgrade is seated. With the quantum field switched off in the config, the screen reads **Quantum field is switched off in config**.
+
+### Behaviour
+
+- **Returns items itself.** The Controller returns finished items itself.
+- **By hand.** You can start a recipe by hand from the recipe viewer, but a Controller with no field and no quantum upgrade turns it down. Anything left of the catalyst stack goes back to the input buffer.
+- **Comparator.** A Comparator beside the block reads the output buffer.
+
+### The old Miniaturization Matrix
+
+The old Miniaturization Matrix is gone as a machine. A placed one turns into a Controller with a quantum upgrade when it next has nothing left to craft, and the screen reads **Converting to a Miniaturization Controller when idle.** until then. It finishes a running craft first and takes no new patterns while it waits. Its buffer contents go into the ME network, or into a list the Controller's screen hands to the first player who opens it. Its patterns work on the Controller unchanged. A Matrix item in your inventory stays as it is: place it, or put it alone in a crafting grid to get a Controller and a quantum field upgrade. The Matrix has no recipe any more.
+
+<details>
+<summary>If nothing happens</summary>
+
+- **No projector field**: the Controller has to touch one of the four projectors and the field has to still be formed. A projector goes dark when its opposite number is missing.
+- **Blocks left in the field**: the Controller only builds into an empty field. Clear anything inside, including blocks a cancelled craft left.
+- **Field switched off** or **Field already crafting**: a redstone signal on any projector disables the field, and a match the field found on its own has to finish first.
+- **Field too small**: move the projectors further apart.
+- The Controller needs a powered ME network and takes up its channels, and anything above 8 needs an ME Controller and a dense cable. With a real field beside it, a seated quantum upgrade is still the one that runs.
+
+</details>

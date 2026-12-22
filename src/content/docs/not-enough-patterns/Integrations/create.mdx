@@ -1,0 +1,236 @@
+---
+title: Create
+description: Automate Mechanical Crafters, Deployers, Spouts and Sequenced Assembly lines, or run a whole assembly in one Assembly Matrix.
+sidebar:
+  order: 21
+  badge:
+    text: "1.21.1"
+    variant: note
+tableOfContents:
+  maxHeadingLevel: 2
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+NEP runs Create's machines as ME autocrafting steps. The Create Encoding Module covers all of them when a server requires the [Pattern Decoder](/not-enough-patterns/getting-started/).
+
+![Create belt line](/media/not-enough-patterns/tech-create-01-belt-line.webp)
+
+| Process | Setup | Pattern |
+|---|---|---|
+| Mechanical Crafting | Crafter array | Mechanical Crafting Pattern |
+| Deploying | Deployer over a Depot | Andesite Crafting Pattern |
+| Filling | Spout over a Depot | Andesite Crafting Pattern |
+| Sequenced Assembly | Belt line with a Sequenced Assembly Controller | Sequenced Assembly Pattern |
+| Sequenced Assembly | A single Assembly Matrix, no line | Sequenced Assembly Pattern |
+
+## Mechanical Crafting
+
+The Pattern Provider stages a whole crafting grid onto a Mechanical Crafter array.
+
+### Setup
+
+<Steps>
+
+1. Build the array as Create wants it: one connected group of Mechanical Crafters whose arrows lead to a single output.
+2. Put the Pattern Provider on any crafter in the array, not on the block the output drops into. No Import Card is needed.
+3. Give the array rotational speed. The Provider only stages ingredients.
+
+</Steps>
+
+### Patterns
+
+- Look the recipe up in JEI and press **+** at a Pattern Encoding Terminal. The pattern comes back as a Mechanical Crafting Pattern with the grid arranged. This also covers vanilla recipes run in a crafter, without a Molecular Assembler.
+- Encoding by hand in processing mode works when the ingredients and result match a Mechanical Crafting recipe. NEP arranges the grid for you, up to 9x9, and places a recipe smaller than the array near the output crafter.
+- A plain Processing Pattern is not accepted by the array, so re-encode any you already had.
+- Vanilla recipes in a crafter need NEP's `allowRegularCrafting` option (on by default) and Create's own `allowRegularCraftingInCrafter` setting.
+- To capture a pattern from an array you built, fill it with the recipe (using Crafter Slot Covers for empty cells), then sneak and right-click any crafter in it while holding a Blank Pattern.
+
+<details>
+<summary>If nothing happens</summary>
+
+Check that the array is turning, that every crafter is empty, that it still forms one connected group feeding a single output, and that enough cells are uncovered for the recipe. Turn on Verbose Logging to have the array log each refused pattern and why.
+
+A failed capture names its reason in the hotbar: **Invalid Mechanical Crafter arrangement**, **Every chained Mechanical Crafter needs an ingredient or a slot cover**, or **No matching recipe for this arrangement**.
+
+</details>
+
+## Deploying
+
+The Depot is the crafting machine, and a Deployer works on whatever the Provider puts on it. The recipes covered are `create:deploying`, `create:item_application` and `create:sandpaper_polishing`.
+
+### Setup
+
+<Steps>
+
+1. Place a Depot and put the Pattern Provider on it.
+2. Put a Deployer two blocks above the Depot, facing down and spinning.
+
+</Steps>
+
+### Patterns
+
+Encode from JEI with **+**. The result is an Andesite Crafting Pattern naming the exact recipe, with the base item and the deployed item as inputs. A plain Processing Pattern with the same inputs and result also works, and the Depot searches the recipe list for a match.
+
+### Tools
+
+- **Reusable tools are returned.** When the recipe keeps its deployed item, that slot is marked retained. The network lends the tool for the craft and gets it back, and the Provider hands it straight to the Deployer.
+- **Worn tools come back used.** A tool a Deployer wears down, such as sand paper, loses one durability point per craft. The pattern asks for it back one point worse, so the network lends a part-used one and gets that same one back. A tool on its last point breaks and nothing comes back. The Deployer has to be empty when the pattern arrives.
+- **Tool already in the Deployer.** If the Deployer is holding a matching tool, that one is used and the lent copy goes straight back to the Provider. A pattern with the tool left out still works, but you have to load the Deployer by hand and pushes are rejected until it is.
+- **Sanding.** The **+** on Create's Sandpaper Polishing entry gives an Andesite Crafting Pattern holding the base item and one sheet. Either Sand Paper or Red Sand Paper satisfies it, and any damage level counts, so part-used sheets in storage count as stock. The polish that spends a sheet's last point breaks it, and the craft settles with the base item alone.
+- **Stripping logs.** The `logStripping` option (on by default) adds a recipe for every log an axe can strip and lists it under Deploying, though JEI shows stripping under Item Application as a reminder only. The axe is lent and returned undamaged, and a Depot filled by hand strips too. Encode from either JEI entry with **+**, or by hand as a processing pattern taking the log and giving the stripped log, with the axe left in the Deployer. A log that a loaded recipe already applies an axe to is left alone, so a pack can replace stripping with its own recipe.
+
+<details>
+<summary>If nothing happens</summary>
+
+Check that the Deployer faces down and is spinning, that the Depot is empty, and that the recipe is a single, guaranteed-output one.
+
+</details>
+
+## Filling
+
+A Spout fills whatever the Provider puts on the Depot below it.
+
+### Setup
+
+<Steps>
+
+1. Place a Depot and put the Pattern Provider on it.
+2. Put a Spout two blocks above the Depot, with its tank empty.
+
+</Steps>
+
+### Patterns
+
+The pattern is an Andesite Crafting Pattern naming the `create:filling` recipe, with the base item and the fluid at the exact amount the recipe uses. A different amount never matches.
+
+A plain Processing Pattern with the same inputs and result still works, and is the only option for Create's generic bucket and bottle filling, which has no recipe to name. An Assembly Matrix takes the same pattern and fills inside itself, with no Depot or Spout.
+
+<details>
+<summary>If nothing happens</summary>
+
+Check that the Spout's tank is empty and that the base item and fluid amount match the recipe exactly.
+
+</details>
+
+## Sequenced Assembly Controller
+
+The Controller is a black box around a whole belt line: one pattern goes in, one finished item comes out. It feeds every station, injects the base item and recirculates the part until it is done.
+
+### Setup
+
+<Steps>
+
+1. Build the line as normal Create. It does not need to be a closed loop, because the Controller carries parts back to the start.
+   - An input belt at the head of the line.
+   - Stations over that belt. Deployers face down, and every station needs rotational power. With Create: New Age installed its Energisers count as stations too, and they need Forge Energy as well as rotation.
+   - A Depot at the end as the output. This is mandatory.
+2. Put the Pattern Provider on the Controller, not on the Depot. Results go straight back to the Provider, so no import bus is needed.
+3. Use the Linker on the Controller first to set it up for Sequenced Assembly.
+4. Tag the line with the Linker. The modes are **Set Input** (the belt at the head), **Set Output** (the Depot at the end) and **Set Machine** (each station). Sneak and use cycles the mode. Tag stations in recipe step order, because each Deployer gets the tool for its own step by that order. Everything must be within the Controller's link range (16 blocks by default).
+5. Use the Linker on the Controller again. The plan is stored on the Linker as you tag blocks and applied now.
+
+</Steps>
+
+### Patterns
+
+The pattern is a Sequenced Assembly Pattern, made with **+** from JEI. It names the exact recipe and its inputs are the base item plus every deployed item and fluid, summed over every loop. A plain Processing Pattern is not accepted.
+
+Encoding by hand in processing mode works when the base item and every deployed item and fluid are entered at their summed totals and fit exactly one recipe. If the counts are off or two recipes fit, the terminal says so and hands back an ordinary Processing Pattern, which the Controller won't take. The wireless encoding terminal works like the wired one.
+
+### Behaviour
+
+- **Staging tanks.** Fluids from a pattern arrive in four tanks beside the ingredient grid, one fluid per tank, so a recipe can use up to four fluids. Each holds 64,000mB by default (`tankCapacity`), and a pattern whose fluids don't fit is rejected until the Spouts have drawn down what is there. Fill them by hand with a filled bucket or fluid container used on the Controller, or clicked onto a tank while the screen is open.
+- **Chance recipes.** The Controller keeps the line running until the real result appears, puts junk into network storage as ordinary stock and requests fresh ingredients. If the network runs dry, the Controller halts and its face turns red. Hover the status line to see which materials are missing.
+- **By hand.** Place the base item and every deployed tool in the Controller's input grid and it works out the recipe and runs the line, with no Pattern Provider needed. Finished items gather in its output slots. Keep this to recipes with a single, certain result, since a chance recipe has nowhere to bank its junk.
+- **From the recipe viewer.** Open the Controller, find the recipe in the recipe viewer and press its transfer button. It is all or nothing, and the recipe marks missing ingredients in red. Shift queues as many crafts as your inventory can pay for, up to 64, trimmed to what the input buffer has room for. The finished item waits in the output buffer and no crafting job is created. A recipe with a fluid step can't be started this way, and the linked line has to carry the recipe's stations or the Controller turns the craft down before anything leaves your inventory.
+- **Comparator.** A Comparator beside the Controller reads its output buffer: nothing when empty, 1 with a single item and 15 when every slot is full.
+- **Dropping a stuck job.** A job that can never finish, because you cancelled it in the terminal or the recipe changed, is dropped with the cross button at the top of the screen. It forgets every craft the Controller still owes and cancels the ingredients on request. Finished items are still handed back. Parts already on the belt are collected for a while afterwards: the Controller keeps clearing its Depot into network storage for `reclaimGrace` ticks (200 by default), restarting the clock with each part it collects.
+
+<details>
+<summary>If nothing happens</summary>
+
+- Hold the finished item and use it on the Controller for a report of what the recipe needs against what your line has.
+- A red bar under a station in the Controller's screen marks that station as the problem.
+- **Output blocked** means the finished item fits neither the output buffer nor network storage, and a Comparator beside the Controller reads full at the same time.
+- The Controller takes up 7 channels by default, and anything above 8 needs an ME Controller and a dense cable.
+- Every Deployer has to face down and every station needs rotational power. The output has to be a Depot, since nothing else is accepted.
+- A Create: New Age Energiser needs Forge Energy too. The Controller only checks its rotation, so a wired but empty Energiser holds the part on the belt until its buffer fills.
+
+</details>
+
+## Assembly Matrix
+
+One block that replaces an entire sequenced assembly line, with no belt, Deployers or Depot. It runs the whole recipe internally.
+
+![Assembly Matrix screen](/media/not-enough-patterns/tech-create-02-assembly-matrix.webp)
+
+### Setup
+
+<Steps>
+
+1. Place the Matrix and give it rotational power on either end of the axis it was placed along. The four side faces transmit nothing. A wrench turns it without disturbing its contents, and sneak with a wrench picks it up.
+2. Connect it to the ME network, which supplies its AE: 10 AE/t idle and 500 AE/t while assembling by default.
+3. Put a Pattern Provider on any face. Every craft begins with a pattern pushed to the Matrix, and a Matrix that owes the network nothing refuses items at every face.
+4. With Create: New Age, feed Forge Energy for recipes with an energising step. The Matrix has an internal FE buffer (1,000,000 FE) that charges at up to 100,000 FE/t from any face. Short of FE, it draws on the ME network's own power down to the last tenth the network keeps in reserve.
+
+</Steps>
+
+### Speed
+
+Speed scales with stress. Below 32 RPM it does nothing and costs no stress. Gearing up pays off more than it looks: 32 to 64 RPM is six times the throughput. The screen shows operating speed and processing speed side by side.
+
+| Shaft speed | Stress drawn | Time per item |
+|---|---|---|
+| Under 32 RPM | none | does not run |
+| 32 RPM | 8,192 SU | 9 seconds |
+| 64 RPM | 49,152 SU | 1.5 seconds |
+| 128 RPM | 131,072 SU | 0.6 seconds |
+| 256 RPM | 294,912 SU | 0.25 seconds |
+
+### Building one
+
+Build it in the [Matrix Assembler](/not-enough-patterns/matrices/#matrix-assembler) from a Create Matrix Frame, an Inert Core and a Matrix Circuit. The frame is made in Mechanical Crafters from a second Matrix Circuit, two Precision Mechanisms, two Electron Tubes and four Brass Sheets. If the Assembler is turned off in the config, Mechanical Crafters make the Matrix too.
+
+### Behaviour
+
+A recipe runs the moment everything it consumes is inside the Matrix at once: the base item once, plus every deployed item and fluid multiplied by the loop count.
+
+- **Fluids.** Four internal tanks hold up to four different fluids, 64,000mB each. The network fills them from the pattern, and a fluid claims exactly one tank. A full tank rejects the rest of its fluid instead of spilling into a second tank. Click a tank with a filled bucket or tank to pour by hand.
+- **Filling and Deploying.** The Matrix takes Filling and Deploying patterns on their own and runs them without a Spout or Deployer. Tools a recipe keeps work if the pattern hands the Matrix the tool. Recipes whose tool a Deployer wears down are refused, so build the Depot and Deployer for those.
+- **Modules.** Mixing, compacting, pressing and mechanical crafting run behind their own Modules, with Heating and Superheating Modules for heated basins, which need no heat source. Module patterns carry a recipe id, so encode them from the recipe viewer. See [Matrices](/not-enough-patterns/matrices/).
+- **Chance recipes.** Each attempt costs a full set of ingredients, junk goes to network storage and the Matrix requests a fresh set until the real result appears. **Guaranteed Results** (off by default, in the server config) makes every craft yield the primary result.
+- **Helping a job.** A job underway accepts hoppers, pipes and items by hand, only up to what it is still short of and only items that job uses. With no pattern pushed the Matrix refuses items at every face, so it can't sit on loose ingredients.
+- **Dropping a stuck job.** A job that can never finish is dropped with the cross button at the top right, which forgets every craft the Matrix owes and cancels its ingredient requests. Anything already assembled is handed back.
+
+<details>
+<summary>If nothing happens</summary>
+
+Open the Matrix. Its status line names the problem, and hovering it carries the detail:
+
+- **Too slow**: the shaft is under the minimum speed.
+- **Overstressed**: the kinetic network can't carry it. Add capacity.
+- **No network power**: the ME network can't supply the AE/t an assembling Matrix needs.
+- **Not enough ME channels**: the Matrix couldn't claim its 15 channels. Anything above 8 needs an ME Controller and a dense cable.
+- **Idle** with items inside: no recipe is fully satisfied yet, or no pattern was pushed. Check every deployed ingredient against the loop count.
+- **Missing materials**: a craft is still owed and the network isn't supplying it. The tooltip lists what is short, and those are the items the Matrix accepts from you by hand. It shows after an attempt rolls junk, which only happens with Guaranteed Results off. With `autoRequest` off it lists whatever the recipe still needs.
+- **Needs energy**: the next craft has an energising step and the FE buffer holds less than it costs. The craft starts only once the buffer covers the whole cost. Feed Forge Energy through any face.
+- **Output blocked**: the finished item fits neither the output buffer nor network storage. Free a slot.
+
+</details>
+
+## Settings
+
+The Create settings are in `config/notenoughpatterns/nep-create.toml`. The master switch is `allow_create_module`, and the Filling module is `filling`.
+
+<details>
+<summary>Every option and its default</summary>
+
+| Section | Option | Default |
+|---|---|---|
+| `[deploying]` | `enabled`, `logStripping` | true, true |
+| `[mechanicalCrafting]` | `enabled`, `allowRegularCrafting` | true, true |
+| `[sequencedAssembly]` | `enabled`, `linkRange` (1 to 128), `autoRequest`, `tankCapacity` (1,000 to 1,000,000), `haltGrace` (ticks), `reclaimGrace` (ticks), `meNetworkChannels` | true, 16, true, 64,000, 100, 200, 7 |
+| `[sequencedAssemblyMatrix]` | `enabled`, `craftTimePercent`, `guaranteedResults`, `autoRequest`, `meNetworkDrain`, `idleMeNetworkDrain`, `stressUnits`, `stressUnitsMinimum`, `minimumSpeed`, `craftTicks`, `tankCapacity`, `energyCapacity`, `chargeRate`, `meNetworkCharge`, `meNetworkChannels` | true, 100, false, true, 500, 10, 294,912, 8,192, 32, 5, 64,000, 1,000,000, 100,000, true, 15 |
+
+</details>

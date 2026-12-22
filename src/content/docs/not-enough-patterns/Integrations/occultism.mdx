@@ -1,0 +1,216 @@
+---
+title: Occultism
+description: Run spirit fire, crushing and crystallizing in one Bound Spirit Matrix, automate rituals on your own pentacle, and feed your working spirits from a Pattern Provider.
+sidebar:
+  order: 30
+tableOfContents:
+  maxHeadingLevel: 2
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+NEP puts Occultism's spirit work into ME autocrafting: spirit fire, crushing and crystallizing inside one Matrix, real working spirits fed from a Pattern Provider, and crafting and summoning rituals run on your own pentacle. The Occultism Encoding Module covers ritual patterns, on both Minecraft 1.21.1 and 26.1.2.
+
+![Rituals with Occultism](/media/not-enough-patterns/magic-occultism-01-ritual-pentacle.webp)
+
+| Process | Setup | Pattern |
+|---|---|---|
+| Spirit fire, crushing, crystallizing | Bound Spirit Matrix | Processing Pattern |
+| Crafting and summoning rituals | Ritual Controller beside your pentacle | Ritual Pattern |
+| Work by your own spirits | Spirit Provider in a spirit's work area | Processing Pattern |
+
+## Bound Spirit Matrix
+
+One block that does the work of spirit fire, a crusher spirit and a crystallizer spirit.
+
+![Bound Spirit Matrix screen on 1.21.1](/media/not-enough-patterns/magic-occultism-02-bound-spirit-matrix.webp)
+
+### Setup
+
+<Steps>
+
+1. Make the Matrix, as under **Building one** below.
+2. Put a Pattern Provider on any face. It runs on ME network power alone and needs no FE or Import Card.
+
+</Steps>
+
+### Building one
+
+<Tabs syncKey="mc">
+
+<TabItem label="1.21.1">
+
+Build it in the [Matrix Assembler](/not-enough-patterns/matrices/#matrix-assembler) from an Occultism Matrix Frame, an Inert Core and a Matrix Circuit. To make the frame, throw a second Matrix Circuit into spirit fire. If the Assembler is turned off in the config, a ritual on the afrit crafting pentacle makes the Matrix instead.
+
+</TabItem>
+
+<TabItem label="26.1.2">
+
+Bind it in a ritual on Occultism's afrit crafting pentacle, started with a bound Book of Binding for an afrit. The bowls hold an ME Molecular Assembler, four Matrix Circuitry, a Dimensional Matrix and two Spirit Attuned Crystals.
+
+</TabItem>
+
+</Tabs>
+
+### Patterns
+
+Fill the Provider with plain Processing Patterns: one input item and the exact item the recipe makes. A crushing recipe that makes "any iron dust" makes one particular dust, and that is the one the pattern must name.
+
+### Behaviour
+
+- Each recipe type (spirit fire, crushing, crystallizing) has its own switch. A disabled type's patterns are turned away, queued jobs of it stall and the recipe viewer refuses it.
+- Every recipe it runs takes a single input item, so a pattern with two different inputs is refused. Only one recipe per result item can be queued at a time.
+- Spirit fire takes 20 ticks per craft (`spiritFireCraftTicks`).
+- It takes up 15 channels by default, so anything above 8 needs an ME Controller and a dense cable running to it.
+- A Comparator beside it reads the output buffer, from 0 for nothing staged up to 15 when full. Its input slots only accept what the Matrix is short of, so a hopper can top it up without stuffing it.
+- **Crafting by hand:** find the recipe in the recipe viewer and press its transfer button. It is all or nothing, and the recipe marks the missing ingredient in red. Shift queues as many crafts as your inventory can pay for, up to 64, trimmed to the input buffer's room, and the item in your hand is used first when it fits. The result waits in the output buffer with no network job.
+- The screen's buttons clear the pending jobs, empty the buffers into your inventory and open the guide.
+
+### What it can run
+
+What the Matrix is allowed to run depends on the Minecraft version.
+
+<Tabs syncKey="mc">
+
+<TabItem label="1.21.1">
+
+The Matrix has no book slots. It has one slot for a Core and three for modules, and Spirit-Infused Books are not used in it.
+
+- A Core scales the Matrix's stats and never decides which recipes it runs. A Mk II Core cuts the craft time to 75%, Mk III to 50% and Mk IV to 35%. They also run two, three and four queued crafts at once. Pulling the Core puts the Matrix back to base speed.
+- Crushing and crystallizing run every recipe Occultism has for them at any Core tier.
+- A Spirit Fire Module, a Crushing Module and a Crystallizing Module each unlock their recipe type while they sit in a module slot. Without the module, patterns of that type are turned away. The Use Modules setting turns this check off.
+- If a pattern makes fewer items from one craft than it promises, a higher tier Core fixes it.
+
+</TabItem>
+
+<TabItem label="26.1.2">
+
+The Matrix has no Core or module slots. It has two book slots on the right, the top one for a crusher book and the bottom one for a crystallizer book. Each takes one Spirit-Infused Book.
+
+- Spirit fire needs no book.
+- Crushing and crystallizing patterns are turned away without a book for that job.
+- The book's spirit tier decides which recipes run, at that spirit's speed and output, as Occultism's own tier settings define them. A tier that works several items at once finishes that many queued crafts in one craft's time.
+- Swapping in a weaker book leaves a queued craft it can no longer run waiting until a strong enough book is back.
+- A stronger spirit's extra output goes back to the network with the rest.
+- If a pattern is turned away, either no book for that job is in its slot, or the bound spirit's tier is outside the range the recipe allows, or it makes fewer items than the pattern promises.
+
+</TabItem>
+
+</Tabs>
+
+## Spirit-Infused Books
+
+A spirit bound into a book for good. There are eight: a crusher and a crystallizer for each of the foliot, djinni, afrit and marid. Each has its own ritual, run on the crafting pentacle for that spirit's tier and started with a bound Book of Binding for that tier, which the ritual consumes. The bowls hold the same offerings Occultism's own ritual for summoning that spirit asks for, plus one empty Book of Binding. A book is a one-time cost and is never used up.
+
+The cover keeps the colour of its spirit's Book of Binding, and the mark shows the job: an orange hammer for a crusher, a blue crystal for a crystallizer. On 26.1.2, shift-click a book in a Matrix screen to put it in the slot for its job. On both versions a Ritual Controller takes a book in its own slot, where only the tier counts, so a book of either job works.
+
+## Ritual Controller
+
+The Controller runs Occultism's crafting and summoning rituals on a pentacle you drew. It lays the ingredients into the sacrificial bowls, starts the ritual at the golden bowl and sends the result back to the Provider that ordered it.
+
+### Setup
+
+<Steps>
+
+1. Bind it in a ritual on Occultism's foliot crafting pentacle, started with a bound Book of Binding for a foliot. The bowls hold an ME Pattern Provider, a Golden Sacrificial Bowl, an Engineering Processor, a Spirit Attuned Gem and two iesnium ingots (silver ingots on 26.1.2).
+2. Draw the pentacle as Occultism's book describes, with enough sacrificial bowls for the rituals you want. Keep every sacrificial bowl in the pentacle empty, because the Controller only starts a ritual when it can lay out all the ingredients itself.
+3. Place the Controller within 4 blocks (`bowlRange`) of the golden bowl. The nearest golden bowl it can see is the one it drives.
+4. Put a Spirit-Infused Book in the book slot on the right. Any job will do, because only the spirit's tier matters.
+5. Put a Pattern Provider against the Controller and fill it with Ritual Patterns. It is an ME machine and takes up 7 channels by default.
+
+</Steps>
+
+### Patterns
+
+Encode with **+** on a ritual in JEI. The pattern's ingredients are the activation item and everything that goes in the bowls. A bound Book of Binding carries a random spirit name, but a pattern accepts any book of the right kind, and AE2 jobs waiting on a named item such as a satchel or a miner spirit accept it under any name.
+
+- Crafting, spirit-named, miner spirit and upgrade rituals encode, and so do summoning, possession and wild spirit rituals on 1.21.1.
+- A summoning pattern's output is the ritual's Flame of Automation, named after the ritual. The creature appears at the golden bowl and the flame returns to the network as proof the summoning ran.
+- A Book of Calling the ritual hands out goes into ME storage.
+- Familiar rituals and rituals that ask you to use an item during the ritual stay out.
+
+### Spirit tiers
+
+| Spirit | Pentacles | Speed |
+|---|---|---|
+| Foliot | Foliot crafting, summoning and possession | Normal |
+| Djinni | Up to djinni, and Osorin's Unbound Calling | Faster |
+| Afrit | Up to afrit, unbound afrit included | Faster still |
+| Marid | Every pentacle, Ronaza's Contact included | Fastest |
+
+:::note[Only on Minecraft 26.1.2]
+The Controller runs crafting rituals only, so the table reads foliot crafting, up to djinni crafting plus Osorin's Unbound Calling, and up to afrit crafting. Summoning, possession and familiar rituals have no item to make and stay out.
+:::
+
+Each tier above foliot adds 50 percent to the ritual's pace (`tierSpeedPercent`). A pattern for a stronger pentacle than the book allows is refused. The ritual still spends its own Book of Binding, which is one of the pattern's ingredients.
+
+### Sacrifices
+
+Some rituals want a creature slain nearby while they run. The Controller can't fight, so the pattern carries a stand-in item as one more ingredient, and JEI offers the stand-ins when you encode it, picking the one your network holds most of.
+
+- A soul gem holding a creature the ritual accepts. It comes back empty to the network afterwards, and a fragile soul gem breaks.
+- A spawn egg of such a creature.
+- A Mystical Agriculture essence of that creature, where one exists: pig, sheep, armadillo and enderman.
+
+Which items stand in for which creatures is data. Each `nep:sacrifice_stand_in` recipe names a creature tag and an item ingredient, and each reads its own item tag under `nep:sacrifice_stand_ins/`. A datapack can add to those tags or add recipes for creature tags of its own.
+
+### Repairs
+
+Turn on **Repair Network Items** in the Controller's screen, and while it has no pattern work it repairs damaged tools, armour, chalks and miner spirits stored on the network with Occultism's repair rituals. It takes one damaged item and the ritual's other ingredients out of storage, runs the repair and puts the mended item back. Repairs follow the same pentacle rules as patterns, so a repair on the afrit pentacle needs an afrit or marid book, and pattern work always goes first.
+
+### Screen
+
+- The top readout names what the Controller is doing and the bound spirit's tier, the second line the ritual in progress and how many are queued, and the third the golden bowl and whether repairs are on. The bar tracks the ritual's time.
+- The input buffer only accepts items a queued ritual still needs. **Clear Pending Recipes** drops every ritual it owes and cancels the network jobs waiting on it, and **Empty Buffers** returns everything staged to your inventory. A Comparator beside it reads the output buffer.
+
+<details>
+<summary>If nothing happens</summary>
+
+- It must be on a powered ME network.
+- *Wrong pentacle*: the chalk around the golden bowl isn't the pentacle this ritual needs.
+- *Sacrificial bowls in use*: a bowl still holds something, and the Controller never lays ingredients beside items it didn't put there.
+- *Not enough sacrificial bowls*: the ritual needs one bowl per ingredient within eight blocks of the golden bowl.
+- *Spirit too weak*: bind a stronger spirit's book into the Controller.
+- *Ritual interrupted*: something broke it partway, often a disturbed pentacle. The Controller gathers what the golden bowl dropped, puts it back in its buffer and tries again after a short wait.
+- Turn on Verbose Logging under Debug to log every ritual it starts, finishes or loses.
+
+</details>
+
+## Spirit Provider
+
+A bowl that hands a Pattern Provider's ingredients to your own working spirits and catches what they make before it reaches the ground.
+
+### Setup
+
+<Steps>
+
+1. Place it where a crusher, crystallizer, smelter or trader spirit's work area covers it.
+2. Put a Pattern Provider against it, filled with plain Processing Patterns for that spirit's recipes.
+
+</Steps>
+
+### Behaviour
+
+- It only serves a spirit whose work area covers it, and only takes a pattern when a spirit nearby can work every one of its inputs.
+- It sets out one stack at a time in its bowl. A spirit picks it up as it would a thrown item, and the result is taken back when the spirit finishes. A stack nobody collects within 30 seconds is taken back and set out again.
+- It holds up to 8 crafts (`queueLimit`) and turns patterns away while full.
+- Hoppers leave a stack in the bowl alone. Another mod's item collector in reach can grab a stack before the spirit does, and that craft never finishes.
+- The Provider recognises a result by the item that went in, so two crafts from the same input at once share results.
+
+## Settings
+
+The Occultism settings are in `config/notenoughpatterns/nep-occultism.toml` on 1.21.1, with the master switch `allow_occultism_module`, and under `[modules.occultism]` in `nep-server.toml` on 26.1.2. See [Settings](/not-enough-patterns/settings/) for the options every Matrix shares.
+
+<details>
+<summary>Every option and its default</summary>
+
+| Option | Default | Effect |
+|---|---|---|
+| `spiritFireCraftTicks` | 20 | Ticks per spirit fire craft in the Bound Spirit Matrix |
+| `bowlRange` | 4 | Blocks within which the Ritual Controller finds its golden bowl |
+| `tierSpeedPercent` | 50 | Percent each tier above foliot adds to the ritual's pace |
+| `queueLimit` | 8 | Crafts the Spirit Provider holds |
+
+The Bound Spirit Matrix takes 15 channels and the Ritual Controller 7 by default. The Use Modules setting turns the module check off on 1.21.1.
+
+</details>

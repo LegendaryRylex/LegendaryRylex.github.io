@@ -2,14 +2,18 @@
 title: Settings
 description: The config files, the per-mod module switches and the general options, with defaults and ranges.
 sidebar:
-  order: 13
+  order: 90
 ---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 Every option also shows in the in-game config screen with a tooltip. Machines and items turned off in the config leave JEI and read "Disabled in config" on their tooltip, and they come back as soon as you turn them on again.
 
 ## Files
 
-:::note[Only on Minecraft 1.21.1]
+<Tabs syncKey="mc">
+<TabItem label="1.21.1">
+
 The config is split across `config/notenoughpatterns/`:
 
 - `nep-general.toml` for everything outside one integration.
@@ -17,11 +21,14 @@ The config is split across `config/notenoughpatterns/`:
 - One `nep-<mod id>.toml` per integration, which only appears when that mod is installed.
 
 Settings from an older `nep-server.toml` and `nep-client.toml` carry over on first launch, and the old files are renamed to `.migrated`. Per-world overrides in `serverconfig` need moving by hand.
-:::
 
-:::note[Only on Minecraft 26.1.2]
+</TabItem>
+<TabItem label="26.1.2">
+
 There is one server config, `nep-server.toml`, with a `[modules.<mod id>]` section for each integration and the general sections beside it. Its general sections are `patterns`, `machines`, `machineHub`, `patternDecoder`, `provider` and `debug`. The Matrix Assembler, Cores and Modules are not on 26.1.2, so `matrixProgression` and `matrixAssembler` are not in that file.
-:::
+
+</TabItem>
+</Tabs>
 
 ## Module switches
 
@@ -43,25 +50,9 @@ The mod-specific options are listed on each mod's page.
 | Ars Nouveau | `nep-ars_nouveau.toml` | `allow_ars_nouveau_module` |
 | Compact Crafting | `nep-compactcrafting.toml` | `allow_compactcrafting_module` |
 | Create | `nep-create.toml` | `allow_create_module` |
-| Create Crafts & Additions | `nep-createaddition.toml` | `allow_createaddition_module` |
-| Create: The Factory Must Grow | `nep-tfmg.toml` | `allow_tfmg_module` |
 | Draconic Evolution | `nep-draconicevolution.toml` | `allow_draconicevolution_module` |
-| Enchanted | `nep-enchanted.toml` | `allow_enchanted_module` |
-| Ender IO | `nep-enderio.toml` | `allow_enderio_module` |
-| Excessive Utilities | `nep-excessive_utilities.toml` | `allow_excessive_utilities_module` |
-| Farmer's Delight | `nep-farmersdelight.toml` | `allow_farmersdelight_module` |
-| Farming for Blockheads | `nep-farmingforblockheads.toml` | `allow_farmingforblockheads_module` |
-| Hephaestus Forge | `nep-hephaestus.toml` | `allow_hephaestus_module` |
-| Hostile Neural Networks | `nep-hostilenetworks.toml` | `allow_hostilenetworks_module` |
-| Immersive Engineering | `nep-immersiveengineering.toml` | `allow_immersiveengineering_module` |
-| Industrial Foregoing | `nep-industrialforegoing.toml` | `allow_industrialforegoing_module` |
-| Iron's Spells 'n Spellbooks | `nep-irons_spellbooks.toml` | `allow_irons_spellbooks_module` |
-| Irregular Implements | `nep-irregular_implements.toml` | `allow_irregular_implements_module` |
-| Just Dire Things | `nep-justdirethings.toml` | `allow_justdirethings_module` |
 | Malum | `nep-malum.toml` | `allow_malum_module` |
-| Mekanism | `nep-mekanism.toml` | `allow_mekanism_module` |
 | Mystical Agriculture | `nep-mysticalagriculture.toml` | `allow_mysticalagriculture_module` |
-| NauTec 2 | `nep-nautec.toml` | `allow_nautec_module` |
 | Occultism | `nep-occultism.toml` | `allow_occultism_module` |
 | Oritech | `nep-oritech.toml` | `allow_oritech_module` |
 | PneumaticCraft | `nep-pneumaticcraft.toml` | `allow_pneumaticcraft_module` |

@@ -21,7 +21,7 @@ A Matrix is a late-game block that replaces an entire multiblock process for one
 | Infused Awakening Matrix | Mystical Agriculture | Infusion Altar and Awakening Altar |
 | Bound Spirit Matrix | Occultism | Spirit fire, crusher spirits and crystallizer spirits |
 
-Compact Crafting's Miniaturization Matrix is no longer a machine. It became a Miniaturization Controller with a quantum field upgrade (see [Tech machines](/not-enough-patterns/tech-mods/)).
+Compact Crafting's Miniaturization Matrix is no longer a machine. It became a Miniaturization Controller with a quantum field upgrade (see [Compact Crafting](/not-enough-patterns/integrations/compact-crafting/)).
 
 :::note[Only on Minecraft 1.21.1]
 Minecraft 26.1.2 has the Infused Awakening Matrix, the Bound Spirit Matrix and the Particle Collision Matrix. The rest are 1.21.1 only, and so are the Cores, Modules and the Matrix Assembler described below.
@@ -62,7 +62,7 @@ The `manualCrafting` option under `[machines]` in the general config turns this 
 Cores and Modules do not exist on 26.1.2.
 :::
 
-A Core in the Core slot scales a Matrix's speed and cost. Each Matrix has its own Core, named for its mod, in three tiers (Create Core, Create Core II, Create Core III). The Draconic Evolution and Occultism Cores have a fourth. With no Core the Matrix runs at its base speed, and pulling a Core puts it back to base. A Core is never consumed.
+A Core scales a Matrix's speed and cost. It goes in the Core tab beside the Matrix screen, above the Module tab, and clicking the tab folds it away. Mk I is the Inert Core, one item that fits every Matrix. It is crafted from an ME Singularity, a 64k ME Storage Component, Crafting Units and processors. From Mk II each Matrix has its own Core, named for its mod (Create Core Mk II, Create Core Mk III), and the first one is made from an Inert Core. The Draconic Evolution and Occultism Cores go up to Mk IV. With no Core the Matrix runs at its base speed, and pulling a Core puts it back to base. A Core is never consumed.
 
 Higher tiers can also add effects. The Malum Core gives chances for restoration, chain focusing and fortune, and the Occultism Core tier decides how many items work in one go. See each Matrix's page.
 
@@ -72,7 +72,7 @@ The `useCores` option under `[matrixProgression]` turns Cores off. Every Matrix 
 
 ## Modules
 
-A Module unlocks one recipe type on a Matrix. A job with no Module seated is refused with `Refused: needs <Type> Module`. Modules are items you put in the Module tab of the Matrix screen:
+A Module unlocks one recipe type on a Matrix. Every Module is made from a Blank Module, which does nothing on its own. A job with no Module seated is refused with `Refused: needs <Type> Module`. Modules are items you put in the Module tab of the Matrix screen:
 
 | Matrix | Modules |
 |---|---|
@@ -83,6 +83,8 @@ A Module unlocks one recipe type on a Matrix. A job with no Module seated is ref
 | Arcane Enchanting Matrix | Enchanting Apparatus, Imbuement |
 | Infused Awakening Matrix | Infusion, Awakening |
 | Bound Spirit Matrix | Spirit Fire, Crushing, Crystallizing |
+
+In JEI, the Matrix Modules category lists the Modules each Matrix takes. Look up the uses of a Matrix or a Module to open it, and hover a Module to see the recipe type it unlocks. Matrices that are turned off are left out. Modules and Cores cannot be enchanted in an anvil.
 
 Modules other than sequenced assembly and collision recipes carry the recipe id in the pattern, so encode them from the recipe viewer. A pattern made by hand has no recipe id and is refused with `Refused: pattern has no recipe id`.
 
@@ -97,8 +99,10 @@ The Matrix Assembler does not exist on 26.1.2. Matrices are crafted from their a
 The Matrix Assembler is a 3x3x3 multiblock that builds Matrices and Cores. It is made from Assembler Casing, Assembler Glass, Assembler Frame, a Soldering Hatch and an Assembler Controller, with Assembler Ports in the bottom hatch slots and a Laser Etcher (Mk1 to Mk4).
 
 - **Ports.** A Port is set to items, fluids or energy. Item Ports only fit in the three slots below the Controller, and at least one is required there. Fluid and energy Ports can go in any bottom hatch slot. Sneak-click a Port face to switch its automatic transfer: item Ports then pull from and push the output into neighbouring inventories, and fluid Ports pull from neighbouring tanks.
-- **Recipe.** A Matrix recipe takes a frame, a Core and a circuit for that Matrix, an amount of Matrix Solder fluid (250mB for the Arcane Enchanting Matrix), energy, time and a Laser Etcher of at least the recipe's tier. A higher Core tier takes the lower tier's Core plus mod-specific parts. The recipes show in the recipe viewer under Matrix Assembler.
+- **Recipe.** A Matrix recipe takes that Matrix's frame, an Inert Core and a Matrix Circuit, an amount of Matrix Solder fluid (250mB for the Arcane Enchanting Matrix), energy, time and a Laser Etcher of at least the recipe's tier. A higher Core tier takes the lower tier's Core plus mod-specific parts. The recipes show in the recipe viewer under Matrix Assembler.
+- **Frames.** Each Matrix has its own Matrix Frame, named for its mod and made in one of that mod's machines from a Matrix Circuit. It is the Matrix's outer block with nothing inside, so it can also be placed as decoration.
+- **Part slots.** The frame, Core and circuit slots below the grid only take items in the `nep:matrix_frame`, `nep:matrix_core` and `nep:matrix_circuit` item tags, so a pack's own part needs the matching tag to go in. Shift-clicking a frame or circuit sends it to its slot, and a Core goes to the Core slot while Matrix Assembly mode is on; Core tier upgrades take the lower Core in the grid instead.
 - **Status.** The screen reads `Idle`, `Crafting <n>%`, `Laser Etcher tier too low`, `Missing <n> mB <fluid>`, `Not enough power`, `Output full` or `Structure incomplete`.
 - **Settings.** In the `[matrixAssembler]` section: `enabled` (true), `energyCapacity` (2,000,000 FE), `maxEnergyInput` (100,000 FE/t), `fluidCapacity` (16,000mB per tank) and `craftTimePercent` (100, range 1 to 10,000). With `enabled` off, its blocks are hidden and Matrix items are crafted from their alternate recipes.
 
-GeckoLib is a required dependency of the 1.21.1 version, for the Assembler's animated model.
+The Assembler's animated model needs GeckoLib. Without it the machine still works, but the model isn't drawn.

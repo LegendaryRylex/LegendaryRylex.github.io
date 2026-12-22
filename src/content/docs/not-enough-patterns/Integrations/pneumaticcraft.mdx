@@ -1,0 +1,247 @@
+---
+title: PneumaticCraft
+description: Patterns for PneumaticCraft's fluid machines, two Controllers for the bigger setups, and the Pressure Matrix.
+sidebar:
+  order: 22
+  badge:
+    text: "1.21.1"
+    variant: note
+tableOfContents:
+  maxHeadingLevel: 2
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+NEP encodes PneumaticCraft's fluid machines as patterns and lets a Pattern Provider push them straight into the machine. Each push goes to the right tank or slot, and a machine only takes a pattern when it will run that exact recipe. The PneumaticCraft Encoding Module covers all of it.
+
+| Process | Setup | Pattern |
+|---|---|---|
+| Thermopneumatic Processing | Pattern Provider on the plant | Thermopneumatic Pattern |
+| Fluid Mixing | Pattern Provider on the mixer | Fluid Mixing Pattern |
+| Refining | Pattern Provider on the Refinery Controller | Refining Pattern |
+| Pressure Chamber | Pressure Chamber Controller | Pressure Chamber Pattern |
+| Assembly Line | Pattern Provider on the Assembly Controller | Assembly Line Pattern |
+| Amadron | Amadron Controller | Amadron Pattern |
+| PCB etching | Pressure Matrix | Etching Pattern |
+
+Encode each with **+** on the recipe in the matching JEI category. The pattern names that one recipe. A plain Processing Pattern with the same inputs and outputs works for every machine here except the Amadron Controller and PCB etching.
+
+## Thermopneumatic Processing Plant
+
+The plant picks its recipe from whatever sits in its input tank and slot, so a stray item can start the wrong recipe. NEP checks the plant before it hands over a craft.
+
+### Setup
+
+<Steps>
+
+1. Put a Pattern Provider against any face of the plant, and an Import Card in the Provider to bring results back.
+2. Give the plant its own pressure and heat.
+
+</Steps>
+
+### Patterns
+
+When a recipe makes both a fluid and an item, the pattern lists both as outputs.
+
+### Behaviour
+
+- The fluid goes into the input tank and the item into the input slot, together or not at all. The plant waits while its tank holds a different fluid or its slot a different item.
+- A pattern for a recipe the plant would never run on those inputs is turned away. This happens when a pack adds a second recipe that takes the same fluid and item.
+
+## Fluid Mixer
+
+The mixer has two input tanks, and NEP puts each of a recipe's fluids into its own tank.
+
+### Setup
+
+<Steps>
+
+1. Put a Pattern Provider against any face of the mixer, with an Import Card in it.
+2. Give the mixer pressure from tubes.
+
+</Steps>
+
+### Behaviour
+
+Each fluid goes into the tank that already holds it, or an empty one. Both go in together or not at all, and the mixer waits while either tank holds a fluid the recipe doesn't use.
+
+## Refinery
+
+A Refinery runs the recipe that fits the number of Refinery Outputs stacked on it, and NEP only hands it a pattern for the recipe that height runs.
+
+### Setup
+
+<Steps>
+
+1. Put the Pattern Provider against the Refinery Controller.
+2. Stack as many Refinery Outputs as the recipe has output fluids.
+3. Give the Refinery heat.
+4. Drain each Refinery Output with an Import Bus or anything else that pulls fluid. Each output fluid collects in its own Refinery Output, and the Controller only holds the input, so an Import Card can't reach the results.
+
+</Steps>
+
+### Behaviour
+
+The Refinery waits while its tank holds a different fluid, and holds back a pattern until the stack is the right height.
+
+## Pressure Chamber Controller
+
+The Controller runs Pressure Chamber patterns on a chamber you built. It feeds a whole recipe through the import Interface, waits for the chamber to press it and takes the results out through the export Interface.
+
+### Setup
+
+<Steps>
+
+1. Build the chamber as PneumaticCraft's manual describes, with two Pressure Chamber Interfaces in its walls, one in import mode and one in export mode.
+2. Use the Linker on the Controller to set it up for Pressure Chamber, then use it on any wall or Valve of the chamber. Use it on the Controller again to sync. The chamber must be within the link range, 64 blocks by default.
+3. Put a Pattern Provider against the Controller. It is an ME machine and returns finished items itself.
+4. Give the chamber air at the recipe's pressure.
+5. Keep the export Interface's outer face clear, because an Interface pushes into whatever it faces and the Controller then never sees the results.
+
+</Steps>
+
+### Behaviour
+
+- The Controller batches as many crafts as fit in one stack of each ingredient, feeds one stack at a time and waits for the doors to cycle.
+- Enchanting and disenchanting in the chamber have no fixed result, so they can't be encoded.
+- The screen shows the chamber's pressure and the pressure the recipe needs. The input buffer only accepts items a pending recipe still needs, and a Comparator beside the block reads the output buffer.
+- **Clear Pending Recipes** drops every craft the Controller still owes and puts ingredients not yet fed back in the buffer.
+
+<details>
+<summary>If nothing happens</summary>
+
+The Controller's status names the cause:
+
+- **Chamber not formed**: the linked chamber is broken or unfinished.
+- **No import Interface** or **No export Interface**: the chamber's walls need one Interface in each mode.
+- **Pressure too low**: pump more air into the chamber.
+- The Controller must be on a powered ME network, and it takes up 1 channel by default.
+
+</details>
+
+## Assembly Controller
+
+An Assembly Controller takes patterns straight from a Pattern Provider. Each push puts one craft's input on the Assembly Platform, and the line runs it as if the import IO Unit had brought it.
+
+### Setup
+
+<Steps>
+
+1. Build the line as PneumaticCraft's manual describes, with both IO Units, and install the program for the recipes you want in the Assembly Controller.
+2. Put a Pattern Provider against the Assembly Controller. The import IO Unit needs no chest.
+3. The export IO Unit drops each result into an inventory beside it, diagonals included. A Provider that touches both the Assembly Controller and the export IO Unit does both jobs.
+4. Optionally put an Import Card in the Provider, so it collects each result straight off the Platform as soon as the drill or laser finishes. The export IO Unit still has to exist, since the Assembly Controller reports a problem without it.
+
+</Steps>
+
+### Behaviour
+
+- The Assembly Controller only takes patterns its installed program can craft, so swap the program to change which patterns it takes.
+- Each push carries one craft and waits until the Platform is empty and every arm and IO Unit is idle. Nothing is pushed while the Assembly Controller reports a problem, such as a missing machine or less than 3.5 bar of air.
+
+## Amadron Controller
+
+The Controller places Amadron orders from patterns. A drone collects the payment from the Controller and a second drone delivers the goods back into it.
+
+### Setup
+
+<Steps>
+
+1. Place it where drones can fly to it. It needs no link and no Amadron Tablet. Orders go out in the name of whoever placed it.
+2. Put a Pattern Provider against it. It is an ME machine and takes up 1 channel by default.
+
+</Steps>
+
+### Patterns
+
+Pick a trade in JEI's Amadron category and press **+** to get an Amadron Pattern naming that one offer. Only item-for-item trades encode.
+
+### Behaviour
+
+- It orders as many units of a queued trade as its buffer can pay for, up to 36 stacks and never more than the trade has in stock. Keep the chunk loaded until the goods arrive.
+- If a drone leaves without the payment, it goes back in the buffer and the Controller orders again.
+- Amadron's offers change over time, so re-encode a pattern whose offer is gone.
+
+<details>
+<summary>If nothing happens</summary>
+
+- **Offer gone**: Amadron no longer lists the trade.
+- **Out of stock**: the trade has none left. It orders again once Amadron restocks.
+- **Waiting on the drone**: the goods are late, so check the Controller stayed loaded.
+- It needs a powered ME network.
+
+</details>
+
+## Pressure Matrix
+
+One block that runs Pressure Chamber, Fluid Mixer and Thermopneumatic Processing Plant recipes and PCB etching. It needs no chamber, mixer, plant, UV Light Box or Etching Tank, only air from a neighbouring block and heat from any PneumaticCraft heat source.
+
+![Pressure Matrix screen](/media/not-enough-patterns/tech-pneumaticcraft-01-pressure-matrix.webp)
+
+Build it in the [Matrix Assembler](/not-enough-patterns/matrices/#matrix-assembler) from a PneumaticCraft Matrix Frame, an Inert Core and a Matrix Circuit. The frame is a second Matrix Circuit run through an Assembly Line with the Laser program. If the Assembler is turned off in the config, a Pressure Chamber at 4 bar makes the Matrix instead.
+
+### Setup
+
+<Steps>
+
+1. Put a Pattern Provider on any face and fill it with Pressure Chamber, Fluid Mixing, Thermopneumatic and Etching Patterns. It needs no Import Card.
+2. Feed it air through another face: a pressure tube, a machine that holds air, or Applied Pneumatics' ME Pressure Interface. It has no air tank of its own. A tube that ends at the Matrix leaks from its open end, so run the tube past it or put an air-holding machine against it.
+3. Put a PneumaticCraft heat source against it for Thermopneumatic recipes and etching.
+4. Place it on a powered ME network. It takes up 15 channels by default.
+
+</Steps>
+
+### Patterns
+
+Pressure Chamber Patterns can carry fluids in place of filled buckets, such as Molten Plastic in and Etching Acid out, which the Matrix runs from its tanks. A plain Processing Pattern encoded with the fluids converts to one, and the `pressureChamberFluids` setting (off by default) makes JEI encode them that way. A Pressure Chamber Controller still takes only the bucket kind.
+
+### Air
+
+The Matrix reads every air handler touching it and uses the one with the most pressure. A craft only moves forward while that handler holds the recipe's pressure, and a vacuum recipe needs the pressure below the recipe's. Air is spent as the craft runs:
+
+- A Pressure Chamber recipe uses 1000mL per bar it needs (`chamberAirPerBar`).
+- A Fluid Mixer recipe uses what a Fluid Mixer would at that pressure.
+- Etching a board uses 2000mL (`pcbAir`) and needs at least 1 bar.
+
+One run takes up to 64 crafts of the same recipe. A Pressure Chamber run takes 20 ticks (`craftTicks`) and its air cost grows with the batch. A Fluid Mixer run takes the recipe's own processing time for every craft in it. Two input tanks hold Fluid Mixer fluids and Etching Acid, and two output tanks hold Fluid Mixer results, 16,000mB each by default.
+
+### Heat
+
+The Matrix is a heat exchanger. Any PneumaticCraft heat source touching it warms it, and it cools toward its surroundings otherwise. The screen shows its temperature in degrees Celsius.
+
+- A board takes about 2.5 minutes to etch when the Matrix is cold and about 30 seconds when it is hot. Working cools the Matrix. Up to 25 boards etch side by side (`etchingSlots`).
+- Thermopneumatic recipes wait while the Matrix is too cold or too hot, and run up to 2.5 times as fast above the recipe's minimum.
+- Fluid Mixer recipes ignore temperature.
+
+### Etching
+
+An Empty PCB goes in with 100mB of Etching Acid, and an Unassembled PCB comes out. A failed board goes to the ME network as a Failed PCB, and the Matrix pulls a fresh board and fresh acid and tries again, so the job still ends with every board it owes. If the network can't take the Failed PCB, it waits in the output buffer. Encode it from the recipe viewer's Etching Tank category. The Matrix exposes each board to 90% (`uvExposure`) before etching it, and PneumaticCraft's own rule decides whether it comes out whole. At 90%, 91 boards in 100 come out whole, and at 100% none fail.
+
+### Screen
+
+The Matrix's screen has four tanks right of the input slots (two input, then two output) and a pressure gauge on the far right. Input slots only accept what the Matrix is short of, so a hopper can top it up. You can start a Pressure Chamber recipe by hand from the recipe viewer, but not a Fluid Mixer recipe or etching.
+
+<details>
+<summary>If nothing happens</summary>
+
+Open the Matrix:
+
+- **No air supply**: nothing touching it holds air.
+- **Pressure too low**: the air handler beside it is under the recipe's pressure. Pump more air in.
+- **Too cold or too hot**: a Thermopneumatic recipe is outside its temperature range. Put a heat source against the Matrix, or let it cool.
+- **Output buffer full**: a run waits at the end until its results fit.
+- Only one recipe per result can be queued, so a second pattern making the same thing another way is refused until the first finishes.
+- It must be on a powered ME network and takes up 15 channels by default.
+
+</details>
+
+## Settings
+
+The PneumaticCraft settings are in `config/notenoughpatterns/nep-pneumaticcraft.toml`, with the master switch `allow_pneumaticcraft_module`.
+
+<details>
+<summary>Every option and its default</summary>
+
+Each machine has a toggle (`thermoPlant`, `fluidMixer`, `refinery`, `assemblyLine`, `pressureChamber`, `amadron`, `pressureMatrix`), and the Matrix has switches per recipe type (`pressureChamber`, `fluidMixer`, `pcbEtching`, `thermoPlant`) plus `thermoPlantUsesHeat`, `etchingUsesHeat` and `mixerRecipeTime`.
+
+</details>

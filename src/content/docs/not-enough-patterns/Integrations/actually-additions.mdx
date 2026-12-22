@@ -1,0 +1,104 @@
+---
+title: Actually Additions
+description: Automate Empowerer crafts and Atomic Reconstructor recipes, or run both in one Atomic Empowering Matrix.
+sidebar:
+  order: 23
+  badge:
+    text: "1.21.1"
+    variant: note
+tableOfContents:
+  maxHeadingLevel: 2
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Two processes are covered: empowering, and Atomic Reconstructor recipes. The Actually Additions Encoding Module covers both. Every Matrix here is an ME machine, so none of them needs an Import Card. See [Matrices](/not-enough-patterns/matrices/) for what Matrices share.
+
+![Empowering with Actually Additions](/media/not-enough-patterns/tech-actuallyadditions-01-empowerer.webp)
+
+| Process | Setup | Pattern |
+|---|---|---|
+| Empowering | Empowerer with four Display Stands | Empowering Pattern |
+| Atomic Reconstruction | Atomic Reconstructor fed by a dropper | Atomic Reconstruction Pattern |
+| Empowering and Atomic Reconstruction | A single Atomic Empowering Matrix, no stands or laser | Empowering and Atomic Reconstruction Patterns |
+
+## Empowering
+
+A Pattern Provider against an Empowerer stages every item at once: the base item goes into the Empowerer and one item onto each of the four Display Stands.
+
+### Setup
+
+<Steps>
+
+1. Build the Empowerer as Actually Additions wants it, with four Display Stands three blocks away on each horizontal axis at the same height.
+2. Put the Provider against any face of the Empowerer and fill it with Empowering Patterns.
+3. Keep the four stands powered. They are the only energy source for the craft.
+4. Add an Import Card if you want the finished item returned to the network, otherwise it stays in the Empowerer.
+
+</Steps>
+
+### Patterns
+
+Encode with **+** on an empowering recipe in JEI: the five ingredients land in the grid and the pattern encodes as an Empowering Pattern. Which stand gets which modifier does not matter. One pattern is one craft, and a pattern scaled to two or more crafts is refused.
+
+<details>
+<summary>If nothing happens</summary>
+
+- Check that all four stands are in place and empty, and that the stands have power. A stand that runs dry pauses the craft with its items still in it.
+- Check that the pattern was encoded from JEI. A processing pattern that never matched an empowering recipe is remembered as unusable until the next `/reload`.
+- Anything left on a stand by hand blocks the push.
+- Actually Additions only lets automation take an item out of an Empowerer when it isn't itself the base of another empowering recipe. No shipped recipe does that, but a datapack could, and such a result has to be taken out by hand.
+
+</details>
+
+## Atomic Reconstruction
+
+An Atomic Reconstruction Pattern is one item in and one item out, encoded with **+** on a laser recipe. Scaling it up runs that many crafts. Only a recipe id known to Actually Additions encodes this way, since a Create recipe could claim the same one-in-one-out shape from a hand-built pattern.
+
+The same pattern runs in the Atomic Empowering Matrix, or pushes its ingredients out like a plain Processing Pattern to feed a real Reconstructor.
+
+### Setup
+
+<Steps>
+
+1. The real Reconstructor has no item buffer, so aim the Provider at a dropper facing the beam.
+2. Bring the drops back with a Ranged Collector or a hopper into an ME Interface.
+
+</Steps>
+
+### Behaviour
+
+A Provider face holding the Matrix always uses the Matrix. Every other adjacent inventory receives the raw ingredients like any processing pattern push, so give these patterns their own Provider if it also touches storage.
+
+## Atomic Empowering Matrix
+
+One block that runs empowering with no Display Stands, and Atomic Reconstructor recipes with no laser.
+
+### Setup
+
+<Steps>
+
+1. Put a Pattern Provider on any face and fill it with Empowering and Atomic Reconstruction Patterns.
+2. Feed it FE on any face. Short of FE it draws on the ME network's own power down to the last tenth, which the `meNetworkCharge` option controls.
+
+</Steps>
+
+### Behaviour
+
+- **Energy.** An empowering craft costs what all four stands would have paid together, and a reconstruction craft costs what the laser would have charged. `energyCostPercent` scales both (default 100). The buffer is 320,000 FE with a charge rate of 40,000 FE/t.
+- **Time.** An empowering craft takes the recipe's own time. A reconstruction recipe has no time of its own, so it takes `atomicReconstructionCraftTicks` (4). `craftTimePercent` and the Core then scale both.
+- **Craft types.** Each craft type has its own switch, and patterns of a disabled type are refused.
+- **Channels.** It takes up 15 channels by default.
+- **Comparator.** A Comparator beside it reads the output buffer.
+- **Cores.** Three Actually Additions Cores speed it up and cut its cost.
+
+<details>
+<summary>If nothing happens</summary>
+
+- With no power from the ME network or FE the craft stalls until power returns, and it resumes by itself.
+- A Matrix with no free channels stays offline. Anything above 8 needs an ME Controller and a dense cable.
+- A full output buffer holds a finished craft at full progress.
+- Only one recipe per result can be queued at a time.
+- A disabled craft type refuses new patterns, and any already queued stall until it is switched back on.
+
+</details>

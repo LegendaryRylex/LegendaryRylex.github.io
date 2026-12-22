@@ -1,0 +1,150 @@
+---
+title: Mystical Agriculture
+description: Automate the Infusion Altar and Awakening Altar, or run both in one Infused Awakening Matrix.
+sidebar:
+  order: 29
+tableOfContents:
+  maxHeadingLevel: 2
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+The Mystical Agriculture Encoding Module covers Infusion and Awakening patterns, on both Minecraft 1.21.1 and 26.1.2. Both altars hand the finished item to an Import Card, and the Infused Awakening Matrix replaces both.
+
+![Infusion with Mystical Agriculture](/media/not-enough-patterns/magic-mysticalagriculture-01-infusion-altar.webp)
+
+| Process | Setup | Pattern |
+|---|---|---|
+| Infusion | Infusion Altar with eight pedestals | Infusion Pattern |
+| Awakening | Awakening Altar with four Awakening Pedestals and four Essence Vessels | Awakening Pattern |
+| Infusion and Awakening | A single Infused Awakening Matrix, no pedestals or vessels | Infusion or Awakening Pattern |
+
+## Infusion Altar
+
+An Infusion Altar takes nine items at once: one in the altar and one on each of its eight pedestals. The Provider hands over the whole craft in one push, and the altar starts itself.
+
+### Setup
+
+<Steps>
+
+1. Build the altar and its eight pedestals as Mystical Agriculture wants, since the pedestals are part of the machine.
+2. Put a Pattern Provider against any face of the altar and fill it with Infusion Patterns.
+3. Add an Import Card to the Provider, since the altar leaves its result in its own output slot.
+
+</Steps>
+
+### Patterns
+
+Encode with **+** on an infusion recipe. A plain Processing Pattern works when its inputs and output match exactly one recipe. Where two recipes fit a plain Processing Pattern, NEP refuses rather than guessing, so encode it from JEI.
+
+### Behaviour
+
+Infusion runs one craft at a time. Use the Matrix for volume.
+
+<details>
+<summary>If nothing happens</summary>
+
+A push is refused and retried in these cases:
+
+- The altar already holds an input.
+- The output slot still holds a finished item. Collect it, or let the Import Card do it.
+- A pedestal already holds an item. Clear the leftovers by hand.
+- The pedestal count doesn't match the recipe.
+
+</details>
+
+## Awakening Altar
+
+An Awakening Altar wants nine items across three kinds of block: the centre item in the altar, four ingredients on the Awakening Pedestals and four stacks of essence in the Essence Vessels. All nine arrive in one push.
+
+### Setup
+
+<Steps>
+
+1. Build the altar with its four Awakening Pedestals and four Essence Vessels in Mystical Agriculture's ring.
+2. Put a Provider against any face and fill it with Awakening Patterns.
+3. Add an Import Card.
+
+</Steps>
+
+### Patterns
+
+A plain Processing Pattern works when its inputs and output match exactly one awakening recipe. The four essences are ingredients in the pattern, so the network sources them and the push fills the vessels.
+
+### Behaviour
+
+- **Vessels.** A vessel holds 40, which is one craft of the priciest recipe. The vessels must be empty when a pattern arrives, and essence left in them by hand blocks the push.
+- **Gear recipes.** They carry the old item's data to the new one, but a request through the ME system gets a fresh, unenchanted item.
+- **Essence supply.** Air, Earth, Water and Fire essence are ordinary crop drops, so a farm feeding the ME system lets an awakening recipe be requested like any other item.
+
+<details>
+<summary>If nothing happens</summary>
+
+A push is refused and retried in these cases:
+
+- The altar already holds an input.
+- The output slot still holds a finished item.
+- A pedestal or vessel isn't empty. Clear the leftovers by hand.
+- The pedestal or vessel count isn't four of each.
+
+</details>
+
+## Infused Awakening Matrix
+
+One block that runs both altars with no pedestals, vessels or ring. It takes Infusion and Awakening Patterns, needs no Import Card, and takes no FE, since both processes cost time. Its only running cost is the ME network drain.
+
+![Infused Awakening Matrix screen](/media/not-enough-patterns/magic-mysticalagriculture-02-infused-awakening-matrix.webp)
+
+The Matrix joins the network through its own grid connection and returns finished items to the Provider by itself. It takes up 15 channels by default, so anything above 8 needs a dense cable running to it.
+
+### Essence tanks
+
+Four essence tanks replace the Essence Vessels. A tank is an item slot drawn as a bar. It takes one essence kind at a time, holds a stack and is free for any other essence once empty, so the same four tanks serve every awakening recipe. A tank holds 40 by default, and `essenceTankCapacity` raises it up to 512.
+
+| Getting essence in | How |
+|---|---|
+| Automatically | With Auto-Request on, the Matrix pulls or requests what a queued craft needs |
+| By hand | Drop essence into the input buffer, and it moves into a tank on its own |
+| From a pipe or bus | Insert into any face like any other ingredient |
+
+Tanks fill through the input buffer, with no separate port. Essence lands there like any item and moves into a tank on the next tick, so hoppers, export buses and your hand all work. Full tanks never refuse a pattern: essence a tank can't take waits in the input buffer and moves across when a craft drains a tank. Infusion recipes never touch the tanks. An infusion that uses an essence as a pedestal ingredient takes it from the input buffer as an ordinary item.
+
+### Behaviour
+
+- **Input buffer.** It only accepts items a pending craft still needs, plus essence up to the tanks' free space. Hover a tank for its essence and fill level.
+- **Buttons.** **Clear Pending Recipes** drops every craft the Matrix still owes, cancels ingredients on request and cancels the network jobs waiting on it. **Empty Buffers** returns everything staged, tanks included, to your inventory.
+- **Comparator.** A Comparator beside the block reads the output buffer, from 0 when nothing is staged up to 15 when full.
+- **Crafting by hand.** Find the recipe in the recipe viewer and press its transfer button. It is all or nothing, and the recipe marks missing ingredients in red. Shift queues as many crafts as your inventory can pay for, up to 64, trimmed to the input buffer's room. The result waits in the output buffer with no network job, and an awakening's essence comes from your inventory too.
+
+:::note[Only on Minecraft 1.21.1]
+Each input buffer slot holds up to 64 of any item, whatever it normally stacks to.
+:::
+
+<details>
+<summary>If nothing happens</summary>
+
+- Check the Matrix is on a powered ME network with its channels.
+- *Waiting on essence* means an awakening craft is staged but a tank is short, so feed that essence in through the input buffer.
+- A red *Missing ingredients* line means auto-request couldn't source something, and hovering it lists what.
+- Turn on Verbose Logging under Debug to log every pattern the Matrix refuses and why.
+
+</details>
+
+## Settings
+
+The Mystical Agriculture settings are in `config/notenoughpatterns/nep-mysticalagriculture.toml` on 1.21.1, with the master switch `allow_mysticalagriculture_module`, and under `[modules.mysticalagriculture]` in `nep-server.toml` on 26.1.2. See [Settings](/not-enough-patterns/settings/) for the options every Matrix shares.
+
+<details>
+<summary>Every option and its default</summary>
+
+| Section | Option | Default |
+|---|---|---|
+| `[infusedAwakeningMatrix]` | `enabled`, `infusion`, `awakening`, `autoRequest` | true, true, true, true |
+| `[infusedAwakeningMatrix]` | `craftTimePercent` | 100 |
+| `[infusedAwakeningMatrix]` | `craftTicks` | 20 |
+| `[infusedAwakeningMatrix]` | `essenceTankCapacity` (40 to 512) | 40 |
+| `[infusedAwakeningMatrix]` | `meNetworkDrain` | 500 |
+| `[infusedAwakeningMatrix]` | `idleMeNetworkDrain` | 10 |
+| `[infusedAwakeningMatrix]` | `meNetworkChannels` | 15 |
+
+</details>

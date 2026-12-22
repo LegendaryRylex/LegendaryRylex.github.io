@@ -1,0 +1,66 @@
+---
+title: Apothic Enchanting
+description: Automate Apothic Enchanting's infusion recipes on an Enchanting Table of the Raven.
+sidebar:
+  order: 31
+tableOfContents:
+  maxHeadingLevel: 2
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Apothic Enchanting's infusion recipes need the enchanting table to sit inside a window of Eterna, Quanta and Arcana. The Enchanting Table of the Raven is the one table whose stats are set in its GUI instead of gathered from shelves, so NEP dials it to whatever the recipe asks for internally without touching player-set values. The Apothic Enchanting Encoding Module covers it, on both Minecraft 1.21.1 and 26.1.2.
+
+![Enchantment Infusion with Apothic Enchanting](/media/not-enough-patterns/magic-apothic_enchanting-01-enchanting-table.webp)
+
+## Enchanting Table of the Raven
+
+Only the Table of the Raven takes patterns, because no other table can be dialled to a recipe's requirements.
+
+### Setup
+
+<Steps>
+
+1. Put a Pattern Provider against any face of the table. No bookshelves are needed, because the ring around it does nothing for an automated craft.
+2. Skip the Import Card. The craft finishes in one tick and the result goes straight to the Provider. Without one, any other inventory touching the table takes it, and with none the table drops it on top of itself.
+
+</Steps>
+
+### Patterns
+
+Infusion encodes as an Enchanting Pattern. In a Pattern Encoding Terminal, pick an infusion recipe from JEI's Enchanting category and the input, the lapis and the experience fill in. The pattern carries the recipe's id, so a table runs exactly the recipe you encoded. A plain Processing Pattern with the same three inputs also works and is matched by its inputs.
+
+### Behaviour
+
+- **Infusion only.** Ordinary enchanting hands you three offers drawn from your enchantment seed, so it makes no fixed result. A recipe that makes more of its own ingredient, such as the built-in Echo Shard infusion that turns one shard into four, can't be requested, because AE2's crafting planner hides the item you asked for from its own calculation.
+- **Cost.** Infusion recipes are always the third offer, so they cost 3 lapis. The experience differs per recipe, and a pattern pays it in a stored form.
+- **Experience payment.** Where a mod adds a fluid form of experience, the pattern asks for the first fluid carrying the `#c:experience` tag, charged by the millibucket. It falls back to Bottles o' Enchanting when no such fluid is loaded. Either payment runs a craft.
+- **Experience amount.** The experience a pattern pays is the cost of the required level plus the two levels below it, minus one. The level is the recipe's required Eterna rounded up, and never below 3. A bottle pays `experiencePerBottle` points, and a point of the fluid costs `millibucketsPerExperience` mB.
+
+<details>
+<summary>If nothing happens</summary>
+
+- The Provider has to be on an Enchanting Table of the Raven. Nothing else accepts a push.
+- The pattern has to carry the lapis and the experience. One that lists only the input and the result matches no recipe.
+- The experience has to be a fluid carrying the `#c:experience` tag or Bottles o' Enchanting. Another fluid is refused however much a pattern offers.
+- Where two recipes fit the same inputs and result, a plain Processing Pattern is refused. Encode it from JEI's Enchanting category to get an Enchanting Pattern naming the one you mean.
+- A partial plan missing the recipe's own input is AE2 refusing to let a recipe feed itself, as with the Echo Shard infusion. Nothing is wrong at the table.
+- Turn on Verbose Logging under Debug to have the table log why each push was refused.
+
+</details>
+
+## Settings
+
+The Apothic Enchanting settings are in `config/notenoughpatterns/nep-apothic_enchanting.toml` on 1.21.1, with the master switch `allow_apothic_enchanting_module`, and under `[modules.apothic_enchanting]` in `nep-server.toml` on 26.1.2. See [Settings](/not-enough-patterns/settings/) for the options every Matrix shares.
+
+<details>
+<summary>Every option and its default</summary>
+
+| Section | Option | Default |
+|---|---|---|
+| `[infusion]` | `enabled` | true |
+| `[infusion]` | `experiencePerBottle` (1 to 1,000) | 70 |
+| `[infusion]` | `preferExperienceFluid` | true |
+| `[infusion]` | `millibucketsPerExperience` (1 to 1,000) | 20 |
+
+</details>

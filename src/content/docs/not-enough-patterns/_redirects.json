@@ -1,0 +1,9 @@
+{
+  "/not-enough-patterns/create": "/not-enough-patterns/integrations/create/",
+  "/not-enough-patterns/malum": "/not-enough-patterns/integrations/malum/",
+  "/not-enough-patterns/ars-nouveau": "/not-enough-patterns/integrations/ars-nouveau/",
+  "/not-enough-patterns/pneumaticcraft": "/not-enough-patterns/integrations/pneumaticcraft/",
+  "/not-enough-patterns/magic-mods": "/not-enough-patterns/integrations/",
+  "/not-enough-patterns/tech-mods": "/not-enough-patterns/integrations/",
+  "/not-enough-patterns/tech-addons": "/not-enough-patterns/integrations/"
+}

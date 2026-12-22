@@ -1,0 +1,221 @@
+---
+title: Malum
+description: Automate the Spirit Altar, Spirit Crucible and Runic Workbench, or run all three in the Focused Spirit Matrix.
+sidebar:
+  order: 27
+  badge:
+    text: "1.21.1"
+    variant: note
+tableOfContents:
+  maxHeadingLevel: 2
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+NEP runs spirit infusion, spirit focusing and runeworking as ME autocrafting steps, on the real Spirit Altar, Spirit Crucible and Runic Workbench with their own spirits, pedestals, augments and accelerators, or on a Matrix that stands in for all three. The Malum Encoding Module covers all of them. None of the real machines needs an Import Card, because each hands the finished item straight back to the Provider that ordered it and only drops it on the floor when nothing around it will take it.
+
+On a server that turns on `Require Decoder`, Malum patterns only encode on a network whose Pattern Decoder carries the Malum Encoding Module. Without it they encode as plain Processing Patterns.
+
+Malum keeps its void tier hidden until you uncover the Secrets of the Void. A recipe hidden that way is absent rather than locked. Any NEP item whose every recipe is hidden carries a tooltip line saying so, and the line goes once the revelation is uncovered.
+
+![Spirit Infusion with Malum](/media/not-enough-patterns/magic-malum-01-spirit-altar.webp)
+
+| Process | Setup | Pattern |
+|---|---|---|
+| Spirit Infusion | Pattern Provider on the Spirit Altar | Spirit Infusion Pattern |
+| Spirit Focusing | Pattern Provider on the Spirit Crucible core, impetus in the crucible | Spirit Focusing Pattern |
+| Runeworking | Pattern Provider on the Runic Workbench | Runeworking Pattern |
+| All three | Focused Spirit Matrix | The same three patterns |
+
+## Spirit Altar
+
+The Provider hands over the whole craft in one push: the item goes into the altar, the recipe's spirits into its spirit slots and one extra ingredient onto each free pedestal. The altar starts itself, so no redstone pulse or right-click is needed.
+
+### Setup
+
+<Steps>
+
+1. Put a Pattern Provider against any face of the altar and fill it with Spirit Infusion Patterns.
+2. For recipes with extra ingredients, keep one free pedestal or stand per extra ingredient, within the altar's range of four blocks out and three up or down.
+
+</Steps>
+
+### Patterns
+
+- Encode with **+** on a spirit infusion recipe. A plain Processing Pattern works when its inputs and output match exactly one recipe. Where two fit, NEP refuses rather than guessing.
+- Recipes that carry the ingredient's own data over to the result only encode for a plain ingredient with no data of its own.
+
+### Behaviour
+
+The infusion runs at Malum's own pace, about fifteen seconds, cut by every Spirit Altar accelerator around it. It runs one craft at a time, so queued jobs arrive one after another. Use the Matrix for volume.
+
+<details>
+<summary>If nothing happens</summary>
+
+A push is refused and retried later when the altar already holds an item or spirits, when there are not enough free pedestals in range, or when the altar settled on a different recipe because two fit what was pushed.
+
+</details>
+
+## Spirit Crucible
+
+Focusing has no item input. The impetus in the crucible picks the recipe and a craft cracks it rather than consuming it, so it never passes through the network and a pattern's whole cost is spirits.
+
+### Setup
+
+<Steps>
+
+1. Put the impetus for the node you want in the crucible by hand.
+2. Put a Pattern Provider against the crucible core, the block the multiblock is named for, and fill it with Spirit Focusing Patterns.
+
+</Steps>
+
+### Patterns
+
+Encode with **+** on a spirit focusing recipe. A plain Processing Pattern works too, since the output alone names the recipe. The pattern names the spirits and the node, never the impetus, so what the crucible is holding decides which crucible can run it.
+
+### Behaviour
+
+One crucible focuses one node, and a crucible holding an Iron Impetus takes iron patterns only. Give each node its own crucible, or use a Matrix with a Matrix Impetus. Every augment, catalyzer and tuning fork you built around it applies as it does for a player, and fortune bonuses go back to the Provider with the node.
+
+<details>
+<summary>If nothing happens</summary>
+
+A push is refused and retried later when the crucible holds the wrong impetus, is already focusing, still holds spirits, or when the Provider is against a component block instead of the crucible core.
+
+</details>
+
+## Runic Workbench
+
+A Runic Workbench takes the blank from the bench and the second ingredient from whatever you are holding when you click it. A Provider supplies both from the network.
+
+### Setup
+
+<Steps>
+
+1. Put a Provider against any face of the workbench and fill it with Runeworking Patterns. Nothing goes on the bench by hand.
+2. Keep the bench clear. A blank left on it blocks the Provider, because the pattern brings its own.
+
+</Steps>
+
+### Patterns
+
+Encode with **+** on a runeworking recipe. A plain Processing Pattern works too, since every rune has its own output. Which of the two inputs ends up on the bench is set by the recipe, not by the order you encoded them in.
+
+<details>
+<summary>If nothing happens</summary>
+
+A push is refused and retried later when the workbench already holds an item or is still shaping a rune. If the recipe asks for more than one bench slot takes, run it in a Matrix.
+
+</details>
+
+## Focused Spirit Matrix
+
+One block that channels spirits into anything Malum takes them for, with no altar, crucible or pedestals. It takes no FE, since infusion costs time, and its only running cost is the ME network drain.
+
+![Focused Spirit Matrix screen](/media/not-enough-patterns/magic-malum-02-focused-spirit-matrix.webp)
+
+The screen lays the split out left to right: the input buffer for the item and extra ingredients, the Core and Module column in the middle, and the spirit bank on the right. It runs one craft at a time, so a wall of Matrices costs only the space they stand in.
+
+The frame is a faceted core turning inside an open frame. It drifts while idle, spins up and brightens during a craft, and flares when the craft lands. A stalled Matrix dims and judders in place, and its frame goes dark.
+
+### Setup
+
+<Steps>
+
+1. Place the Matrix on a powered ME network, not just connected to one. It takes up 15 channels by default (`meNetworkChannels`), which needs an ME Controller and a dense cable running to it.
+2. Seat a Core to speed it up, as described under Cores below. The Core is never consumed.
+
+</Steps>
+
+### Patterns
+
+It runs Spirit Infusion, Spirit Focusing and Runeworking Patterns, which are the same patterns the real machines take.
+
+### Spirit bank
+
+The nine slots are one per spirit, always in the same place. Eight take their own spirit and nothing else, and the middle slot is a joker that holds Umbral or one addon spirit a queued craft calls for.
+
+- The bank is network storage. What it holds shows in your terminal and counts toward a craft.
+- Spirits a queued craft owes stop counting the moment a pattern lands, so queueing can't spend the same shard twice.
+- **Restock Spirits** keeps all nine slots topped up from the network, crafting a spirit where a pattern exists. The Matrix never restocks from its own bank. With it off, the bank is yours to fill.
+- A spirit added by another mod uses the joker slot. Only one such spirit fits there at a time, so any other addon spirit goes through the input buffer as an ordinary ingredient.
+
+### Cores
+
+A bare Matrix infuses in 90 ticks. A Mk II Core cuts that to 60% and a Mk III Core to 35%. The same multiplier applies to runeworking and to focusing, where it scales the recipe's own time. Malum's focusing recipes run from 300 to 2700 ticks, so the Core matters most there. Pulling the Core puts the Matrix back to base speed, and the Core is never consumed.
+
+### Focusing in the Matrix
+
+Focusing takes the recipe's spirits from the bank, with nothing in the input buffer. The Matrix Impetus slot picks the node, and one Matrix Impetus stands in for every impetus Malum has, so one Matrix focuses every node. It is built from a Wind Nucleus, which only a real Spirit Crucible makes, so run a crucible before you automate this. Its infusion asks for void salts and Umbral Spirits, so the recipe stays hidden until you uncover the Secrets of the Void. A Matrix Impetus carries double the durability of Malum's own impetuses, set by `Impetus Durability`, and changing that setting changes every impetus already made.
+
+Higher Core tiers add three effects, with chances that rise by tier and none without a Core:
+
+| Effect | What it does |
+|---|---|
+| Restoration | Chance a craft mends a hundredth of the impetus' durability |
+| Chain focusing | Chance the next focusing craft starts all but finished, capped at 99% |
+| Fortune | Chance the craft yields a second copy of its output |
+
+Bonus output returns to the network, so fortune stocks your drives instead of confusing the job that triggered it. A chained craft still pays its own ingredients and durability and only skips the waiting.
+
+Each focusing craft cracks the impetus as a real crucible would. Turn off `Consume Impetus Durability` and the impetus never wears, which leaves restoration nothing to mend. The craft that spends the last durability still finishes and leaves a Fractured Matrix Impetus in the slot. The Matrix refuses focusing work from then on. Take the fractured impetus to a Repair Pylon, where spirit repair makes it whole again as a new Matrix Impetus at the current `Impetus Durability`. Put the Fractured Matrix Impetus on an item pedestal or stand near the pylon, and put one Matrix Circuit, one Umbral Spirit, two Arcane Spirits and two Eldritch Spirits in the pylon. Restoration rolls before the fracture, so a lucky Core can pull an impetus back from its last point of durability. The repair recipe only shows in the recipe viewer while `Consume Impetus Durability` is on.
+
+Two switches limit what a Matrix does: `Spirit Focusing Enabled` closes the impetus slot and refuses focusing patterns, and `Spirit Infusion Enabled` refuses infusion patterns. Neither affects the real altar or crucible.
+
+### Crafting by hand
+
+Hold a recipe's transfer button as described in [Matrices](/not-enough-patterns/matrices/). Spirits come out of your inventory and land in the bank, and the bank's own stock is not spent on a hand-started craft. Focusing by hand still cracks the Matrix's own impetus, so the impetus slot has to hold a whole one. A hand-started craft and a pattern for the same result can't queue together. Infusions that keep an item's data take the matching item out of your hand, so hold the tool you mean to infuse.
+
+Turn off `Manual Crafting` under Machines in the config to leave the Matrix crafting only what a Pattern Provider pushes. A hand-started craft's result waits in the output buffer for you, with no network crafting job. Shift queues as many crafts as your inventory can pay for, up to 64, trimmed to what the buffers have room for. It is all or nothing: if you come up short, nothing moves and the recipe marks the missing ingredients in red.
+
+### Screen
+
+- The top readout names the craft, the jobs queued behind it and the progress bar, with the seated Core and the time it buys.
+- The input buffer only accepts items a pending craft still needs, and each buffer slot holds up to 64 of any item whatever it normally stacks to. Spirits go in the bank, never here.
+- **Restock Spirits** switches the bank between filling itself from the network and being stocked by hand.
+- **Clear Pending Recipes** drops every craft the Matrix still owes, cancels ingredients it has on request and cancels the network crafting jobs waiting on it.
+- **Empty Buffers** returns everything staged, the spirit bank included, to your inventory. The Core, modules and impetus stay.
+- A Comparator beside the block reads the output buffer, from 0 when nothing is staged up to 15 when full.
+
+<details>
+<summary>If nothing happens</summary>
+
+- The Matrix has to be on a powered ME network, not just connected to one, and it takes up 15 channels by default (`meNetworkChannels`). That needs an ME Controller and a dense cable running to it.
+- *Waiting on ingredients* means the job is staged and starts once the buffer is complete. A red *Missing ingredients* line means auto-request could not source something, and hovering it lists what.
+- *No Matrix Impetus* means a focusing pattern reached a Matrix whose impetus slot is empty or holds a fractured impetus. It is refused rather than queued, so the network can look elsewhere.
+- *Spirit focusing disabled*, *Spirit infusion disabled* and *Runeworking disabled* mean that switch is off for the Matrix in the config. Turn it back on, run the recipe on the real machine, or clear the pending recipes.
+- *No spirit infusion or focusing recipe* means the encoded recipe is missing or no longer has the same output. Re-encode the pattern.
+- Turn on Verbose Logging under Debug to log every pattern the Matrix refuses and why.
+
+</details>
+
+## Pure Spirit and Radiant Spirit
+
+NEP adds two spirit types beyond Malum's eight. They stack in a Spirit Jar, feed a Spirit Altar or a Focused Spirit Matrix and can be requested by a pattern.
+
+- **Pure Spirit.** What is left when something dies with nothing owed. It can't be infused or focused, only reaped: harvest the soul of a boss and one comes loose about one time in twenty. The entities that can drop one are in the `nep:pure_spirit_sources` entity tag, and the chance is the `Pure Spirit Drop Chance` setting in the Malum config section. A Pure Spirit dropped down a Weeping Well comes back as an Umbral Spirit.
+- **Radiant Spirit.** Holds all eight arcana at once. Binding one takes a Stellar Mechanism, an Impurity Stabilizer, four Paracausal Flames, a heavy pour of all eight spirits and Pure Spirits. It is the last ingredient in a Matrix Catalyzer, where a Focused Spirit Matrix picks up chain focusing and its fortune roll.
+
+## Rites
+
+Carve a totem pole with a Pure Spirit like any other spirit shard and light the base as usual. Two rites read it.
+
+| Rite | Totem | Spirits | Effect |
+|---|---|---|---|
+| Preservation | Runewood | Eldritch, Arcane, Sacred, Sacred, Pure | Every Focused Spirit Matrix and Spirit Crucible within eight blocks spends no impetus durability while the rite burns |
+| Reaping | Soulwood | Eldritch, Arcane, Wicked, Wicked, Pure | Every second it sweeps eight blocks for monsters at or below a quarter of their health, sends a spark that strikes a fatal blow, and draws loose spirits into the nearest ME network with room |
+
+Preservation holds wear off and does not mend an impetus that is already part worn. A Matrix Catalyzer does not mend it while the rite burns either, and on a crucible the Mending Diffuser and the Shielding Apparatus only act on a craft that spends durability, so both sit idle. The sparks of the Rite of Reaping can be turned off in the config for a pack that spawns monsters faster than sparks can chase them, and the blow then lands the moment the sweep finds the monster. The rite finds the network from any grid-connected block within the same eight blocks, so a cable end, a Pattern Provider or a Matrix near the totem is enough. With none in range it still rends and the spirits stay in the world.
+
+## Settings
+
+The Malum settings are in `config/notenoughpatterns/nep-malum.toml`, with the master switch `allow_malum_module`.
+
+<details>
+<summary>Every option and its default</summary>
+
+The three real-machine modules are `spiritInfusion`, `spiritFocusing` and `runeworking`. `pureSpiritDropChance` is a percentage (default 5, range 0 to 100). Under `riteOfReaping` are `reapingRiteKillRange` (8), `executionThresholdPercent` (25), `networkRange` (8), `sweepTicks` (20) and `sparks` (true).
+
+The `[focusedSpiritMatrix]` section holds `enabled`, `craftTimePercent` (100), `spiritInfusion`, `runeworking`, `autoRequest`, `craftTicks` (90), `meNetworkDrain` (500), `idleMeNetworkDrain` (10), `meNetworkChannels` (15) and `spiritStock` (64, range 1 to 1024). Its `focusing` subsection holds `enabled`, `impetusDurability` (1,600) and `consumeImpetusDurability` (true).
+
+</details>

@@ -1,0 +1,96 @@
+---
+title: Draconic Evolution
+description: Automate Fusion Crafting on a real Crafting Core, or run a whole fusion in one Injector Fusion Matrix.
+sidebar:
+  order: 25
+  badge:
+    text: "1.21.1"
+    variant: note
+tableOfContents:
+  maxHeadingLevel: 2
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Fusion Crafting is automated either on a real Crafting Core or in one block. The Draconic Evolution Encoding Module covers both. The Matrix is an ME machine, so it needs no Import Card. See [Matrices](/not-enough-patterns/matrices/) for what Matrices share.
+
+![Fusion Crafting with Draconic Evolution](/media/not-enough-patterns/tech-draconicevolution-01-fusion-core.webp)
+
+| Process | Setup | Pattern |
+|---|---|---|
+| Fusion Crafting | Crafting Core with Injectors | Fusion Crafting Pattern |
+| Fusion Crafting | A single Injector Fusion Matrix, no Core or Injectors | Fusion Crafting Pattern |
+
+## Crafting Core
+
+The Provider goes on the Crafting Core, not an Injector. The network stages the catalyst in the core, loads every Injector and starts the craft.
+
+### Setup
+
+<Steps>
+
+1. Build the multiblock as Draconic Evolution wants it, with Injectors in straight cardinal lines facing the core, at least the minimum distance away and within injector range.
+2. Put an ordinary AE2 Pattern Provider or cable Pattern Provider touching the core. Another mod's fusion-specific provider loads the Injectors through its own routing and never offers the pattern to NEP. Two providers aimed at one core take turns and get in each other's way.
+3. Add an Import Card to the Provider so the finished item leaves the core.
+4. Power the Injectors. The network loads them with items and does not charge them.
+
+</Steps>
+
+### Patterns
+
+The pattern is a Fusion Crafting Pattern, made with **+** from JEI. It names the exact recipe, with the catalyst and every ingredient the recipe consumes as inputs. A plain Processing Pattern with the same inputs also works.
+
+### Behaviour
+
+- **Injector tiers.** Every Injector that holds an ingredient must be at least the recipe's tier, and there must be enough of them. Lower-tier Injectors may sit in the multiblock while empty.
+- **Leftovers.** Anything left in an Injector or the catalyst slot that the next pattern can't use is emptied into the Provider before the push.
+- **Gear upgrades.** They carry the old item's energy, modules and enchantments onto the new one. The network spends an item it already has wherever the recipe accepts one, so a charged capacitor in storage is upgraded in place.
+- **Kept ingredients.** Ingredients a recipe keeps are borrowed: the core loads them for the craft and returns them to the Provider afterwards, and one is enough for a job of any size. A pattern encoded without a kept ingredient still works from a copy you load into an Injector yourself, which is checked and left alone.
+- **Cancelled crafts.** A craft cancelled by the Cancel button, by breaking the Core or by a datapack reload dropping its recipe leaves the catalyst and every loaded ingredient in place. All of it goes back to the Provider so the Core is clear for the next push.
+
+<details>
+<summary>If nothing happens</summary>
+
+- The Core must be idle with nothing blocking its output slot. A catalyst left from an earlier craft is handed back if the Provider has room.
+- The pattern has to be in an ordinary Provider touching the Core.
+- Every Injector holding an item must be at the recipe's tier or better, and there must be enough of them.
+- The Provider needs room to take items back, for kept ingredients and for anything left by a cancelled craft.
+- A craft that has started sits at **Charging** until the Injectors are fed energy.
+- Turn on Verbose Logging under Debug to have the Core log why each push was refused.
+
+</details>
+
+## Injector Fusion Matrix
+
+One block that runs a whole fusion craft with no Crafting Core, Injectors or alignment.
+
+### Setup
+
+<Steps>
+
+1. Put a Pattern Provider on any face and fill it with Fusion Crafting Patterns.
+2. Feed it FE on any face, or Draconic Evolution's OP, which counts the same. It replaces the Injectors.
+3. With nothing feeding it, a charging craft draws on the ME network's power down to the last tenth. The `meNetworkCharge` option turns that off.
+
+</Steps>
+
+### Phases and Cores
+
+A craft has two phases shown on the bar. **Charging** pulls energy in at up to 10,000,000 FE/t by default until the recipe's full cost is banked. **Fusing** spends it over `craftTicks` (20 by default). A recipe costs what Draconic Evolution says it costs, scaled by `energyCostPercent` (default 100).
+
+Four Cores tune it, from the Inert Core (Mk I) to the Draconic Evolution Core Mk IV, and a Core never decides which recipes run. A higher tier shortens the fusing phase, trims the energy bill and deepens the buffer, but charging is still limited by the charge rate. Swapping a Core keeps the stored energy for a short grace window, so a Matrix can be re-tiered without voiding its buffer.
+
+Forge Energy counts in 32 bits, so the Matrix caps its buffer at 2,147,483,647 and an FE cable stalls near that. Use Draconic Evolution's OP transfer to feed a deep buffer.
+
+### Behaviour
+
+- **By hand.** You can start a fusion by hand from the recipe viewer. A kept ingredient is asked for once however many crafts you queue. An upgrade keeps the wear and enchantments of the tool you feed it. A hand-started craft and a pattern for the same result can't queue together, and whichever arrives second is refused. **Manual Crafting** under Machines in the config turns hand crafting off.
+
+<details>
+<summary>If nothing happens</summary>
+
+- Check that the Matrix is on a powered ME network and has its 15 channels. Anything above 8 needs an ME Controller and a dense cable.
+- Check that the recipe's tier is at or below the configured `maximumTier` (default chaotic), since patterns above it are refused outright.
+- A red **Missing ingredients** line means auto-request couldn't source something, and hovering it lists what.
+
+</details>

@@ -1,0 +1,119 @@
+---
+title: Oritech
+description: Run Particle Collision recipes from a Pattern Provider, on a ring you built or in one Particle Collision Matrix.
+sidebar:
+  order: 26
+tableOfContents:
+  maxHeadingLevel: 2
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Oritech's other machines take items through ordinary inventories, so plain Processing Patterns already drive them. NEP adds the Particle Accelerator's collision recipes. The Oritech Encoding Module covers it. Every Matrix here is an ME machine, so none of them needs an Import Card. See [Matrices](/not-enough-patterns/matrices/) for what Matrices share.
+
+A Particle Collision Pattern has the two colliding items as ingredients and always promises a single result. A collision needs one particle sped up before the other is released, which a Pattern Provider can't time. Run these patterns through the Controller or the Matrix. The pattern pushes its ingredients into adjacent inventories like a plain Processing Pattern.
+
+:::note[Only on Minecraft 26.1.2]
+On 26.1.2 Oritech's block is the Particle Accelerator, so link Particle Accelerators where this page says Accelerator Controllers. The pattern promises the recipe's full result stack, and the Matrix makes exactly that for each collision.
+:::
+
+| Process | Setup | Pattern |
+|---|---|---|
+| Particle Collision | Particle Collision Controller on a ring you built | Particle Collision Pattern |
+| Particle Collision | A single Particle Collision Matrix, no ring | Particle Collision Pattern |
+
+## Particle Collision Controller
+
+The Controller runs collisions on a ring you built.
+
+### Setup
+
+<Steps>
+
+1. Build the ring as Oritech's guide describes, with two Accelerator Controllers feeding particles into the same ring.
+2. Use the Linker on the Controller to set it up for Particle Collision, then use it on the two Accelerator Controllers. The first you link launches the fast particle and the second the slow one. Both must be within the Controller's link range.
+3. Use the Linker on the Controller to sync. Sneak and use it on the Controller to drop its links. Linking a linked controller again un-links it, and looking at a linked Controller shows its links.
+4. Put a Pattern Provider against the Controller. It is an ME machine and needs no Import Card.
+
+</Steps>
+
+### Ring speed
+
+A collision below the recipe's speed destroys both items, and a particle that goes too fast for a bend is lost. The Controller therefore remembers the fastest particle it has seen in the linked ring and only takes patterns that need no more.
+
+A freshly linked ring reads **Unmeasured** and refuses every pattern. Drop a cheap item into either Accelerator Controller by hand and let it fly out, and the Controller records its speed. If a particle is lost mid-job, the record drops below that recipe. Linking new Accelerator Controllers starts the record over.
+
+With Oritech Things installed, a linked Accelerator Magnetic Field carries the particle through every bend, so the ring has no top speed. While the field has energy and no redstone signal, the Controller takes every pattern and the readout shows **Magnetic field**. The fast particle then launches from the controller the field is linked to. A particle lost while the field holds caps the field at that speed, shown as **Field, top**. Skip the measuring particle on a field ring, or the Controller reads **Accelerator busy** until a redstone signal on the field lets it out.
+
+### How a craft runs
+
+<Steps>
+
+1. The Controller waits until both Accelerator Controllers are empty, with no particle in flight and no result waiting, then loads the first item into the fast one.
+2. The bar tracks that particle's speed. The collision's energy is the sum of both speeds and the slow particle starts at 1, so the Controller waits for the recipe's speed minus one.
+3. It loads the second item into the slow Accelerator Controller, and the fast particle catches it within a lap.
+4. The result appears in whichever Accelerator Controller caught the collision, and the Controller pulls it into its output buffer.
+
+</Steps>
+
+If the slow particle never launches, or the two never meet before the collision timeout, the Controller recalls both particles, puts their items back in its buffer and waits ten seconds before trying again. The screen shows the stage and the ring's top speed, then the fast particle's speed against the one needed. The input buffer only accepts items a pending collision still needs, and a Comparator beside the block reads the output buffer.
+
+<details>
+<summary>If nothing happens</summary>
+
+The status names the cause:
+
+- **Refused: ring too slow**: no particle has reached the pattern's speed in the linked ring. Speed the ring up and measure it again.
+- **Accelerator busy**: something else put an item in a linked Accelerator Controller or left a result in it. Keep hoppers and pipes away from both.
+- **Particle never launched**: an Accelerator Controller needs a straight guide ring right behind it, facing to the side.
+- **Particle not speeding up**: the fast particle has gone a while without gaining speed. Check the motors have power.
+- **Particles never met**: both flew but missed each other. Link two Accelerator Controllers on the same ring.
+- The Controller needs a powered ME network. Turn on Verbose Logging under Debug to log every launch, collision and lost particle.
+
+</details>
+
+## Particle Collision Matrix
+
+One block that replaces the whole ring, paying in FE what the motors would have spent. You make it by colliding a Particle Collision Controller with a Particle Collision Core.
+
+![Particle Collision Matrix screen](/media/not-enough-patterns/tech-oritech-01-particle-collision-matrix.webp)
+
+### Setup
+
+<Steps>
+
+1. Put a Pattern Provider on any face.
+2. Feed FE on any face. Short of FE it draws on the ME network's power.
+
+</Steps>
+
+### Behaviour
+
+- **Cost.** A craft costs what Oritech's motors would have spent pushing a particle to the recipe's collision speed, so cost grows with the square of the speed. `Energy Cost (%)` scales it.
+- **Time.** A craft takes at least `Craft Ticks`. Time has a floor, not a ceiling: a recipe costing more than the buffer holds runs longer, and one that costs more than the buffer holds still finishes, paying a buffer's worth each tick.
+- **Result.** The Matrix makes what the recipe names, and anything past the one item the job wanted goes into the network.
+- **Scaled patterns.** A pattern scaled to several crafts becomes that many jobs, each charged in full, unless Auxiliary Processing Chambers run several at once.
+- **By hand.** You can start a collision by hand from the recipe viewer, but the Matrix still needs its FE and a powered network.
+
+### Upgrades and extra recipes
+
+<Tabs syncKey="mc">
+
+<TabItem label="1.21.1">
+
+Four more Oritech machines' recipes run behind Modules: Atomic Forge, Assembler, Foundry and Centrifuge. The Centrifuge Module covers fluid recipes, and the fluid waits in a small tank inside the Matrix. Encode these from the recipe viewer, since the pattern needs the recipe id, and a pattern made by hand is refused with `Refused: pattern has no recipe id`. A type switched off in the config is refused too. The craft takes the host recipe's own time, scaled by `Craft Time (%)` and then by the Core, and costs that time times what Oritech's own machine spends per tick. It never runs shorter than `Craft Ticks`.
+
+The `Upgrade System` option picks one way to upgrade the Matrix, and the two never stack:
+
+- **NEP Cores** (default): the Core sets craft time, energy cost, buffer size and how many collisions run at once. Oritech's machine core and addon blocks do nothing.
+- **Oritech addons**: the Matrix keeps Oritech's machine core slot and addon blocks and takes no NEP Core and no Modules. Speed, Efficiency, Capacitor, Power Bank Addon Extender, Acceptor, Auxiliary Processing Chamber, Heart of the Machine and Synergy Matrix addons work as on Oritech machines, placed against the top or the four sides, as do Oritech Things' tiered versions. A strip on the screen lists what is attached and what each contributes. The bottom face never takes an addon, so a cable always has somewhere to connect.
+
+</TabItem>
+
+<TabItem label="26.1.2">
+
+The Matrix runs particle collision and is upgraded with Oritech's machine core and addons. The `Upgrade System` option, NEP Cores, Modules and the Atomic Forge, Assembler, Foundry and Centrifuge recipes are not available.
+
+</TabItem>
+
+</Tabs>

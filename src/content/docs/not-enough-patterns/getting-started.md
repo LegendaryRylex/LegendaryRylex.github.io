@@ -48,7 +48,7 @@ Place the Decoder anywhere on the same ME network as your terminal. By default i
 
 Encoding never fails because of a missing module. The terminal writes a plain AE2 Processing Pattern with the same ingredients and result, and tells you once per session, per mod, which module would have made it a NEP pattern. Patterns you already encoded keep working whether or not a Decoder is around.
 
-Encoding Modules exist for Actually Additions, Apothic Enchanting, Ars Nouveau, Compact Crafting, Create, Draconic Evolution, Farmer's Delight, Farming for Blockheads, Hephaestus Forge, Ender IO, Malum, Mystical Agriculture, Occultism, Oritech and PneumaticCraft. On Minecraft 26.1.2 the Decoder covers the four integrations that version has.
+Encoding Modules exist for Actually Additions, Apothic Enchanting, Ars Nouveau, Compact Crafting, Create, Draconic Evolution, Malum, Mystical Agriculture, Occultism, Oritech and PneumaticCraft. On Minecraft 26.1.2 the Decoder covers the four integrations that version has.
 
 ## Pattern conversion
 

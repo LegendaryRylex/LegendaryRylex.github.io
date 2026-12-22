@@ -1,0 +1,189 @@
+---
+title: Ars Nouveau
+description: Pattern-driven Enchanting Apparatus and Imbuement Chamber, the Arcane Enchanting Matrix, the Arcane Lectern and the Ritual Conductor.
+sidebar:
+  order: 28
+  badge:
+    text: "1.21.1"
+    variant: note
+tableOfContents:
+  maxHeadingLevel: 2
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+NEP drives the pedestal machines as ME autocrafting steps, folds both into one Matrix, opens the network to Ars Nouveau's own item pathways and keeps a Ritual Brazier running without a player. The Ars Nouveau Encoding Module covers the patterns.
+
+Nothing here supplies Source. The real machines draw it as Ars Nouveau intends, from Source Jars within their own reach, so a working setup still needs Source production next to it. The Arcane Enchanting Matrix keeps a store of its own.
+
+![Enchanting Apparatus with Ars Nouveau](/media/not-enough-patterns/magic-ars_nouveau-01-enchanting-apparatus.webp)
+
+| Process | Setup | Pattern |
+|---|---|---|
+| Enchanting Apparatus | Pattern Provider on the apparatus or its Arcane Core | Apparatus Pattern |
+| Imbuement | Pattern Provider on the Imbuement Chamber | Imbuement Pattern |
+| Both in one block | Arcane Enchanting Matrix | Apparatus and Imbuement Patterns |
+| Reading the network | Arcane Lectern | None |
+| Rituals | Ritual Conductor | None |
+
+## Enchanting Apparatus
+
+An Enchanting Apparatus takes a reagent plus one item on each Arcane Pedestal. The Provider hands the whole craft over in one push.
+
+### Setup
+
+<Steps>
+
+1. Build the apparatus and pedestals as Ars Nouveau wants, with its Arcane Core directly behind it. An apparatus with no core, or a core turned the wrong way, runs nothing.
+2. Put a Pattern Provider against any face of the apparatus and fill it with Apparatus Patterns. A Provider against the Arcane Core also drives the apparatus it belongs to, which leaves the apparatus free for pedestals and decoration.
+3. Add an Import Card, since the apparatus leaves its result in its own slot.
+4. Keep Source Jars within ten blocks. A push is refused when there is not enough Source for the recipe.
+
+</Steps>
+
+### Patterns
+
+- Recipes that keep an ingredient are refused: anything on the `apparatus_not_consumed` tag, or with a crafting remainder. Those recipes stay manual.
+- Prestidigitation and Spell write can't be encoded, because their result depends on what you put in.
+- A plain Processing Pattern works when its inputs and output match exactly one apparatus recipe, and NEP refuses where two fit.
+- **Enchantments** take exactly the book the pattern names: a plain Book for the first level, and the book one level below for each level after. Encode one pattern per level and AE2 chains them. A book carrying other enchantments never matches.
+- **Armour upgrades** take any piece of that armour at the tier below, and the upgraded piece comes back with its threads, enchantments and name. Encode these for the reagent JEI shows when you press **+**.
+
+<details>
+<summary>If nothing happens</summary>
+
+A push is refused and retried later when the apparatus has no Arcane Core behind it or the core faces the wrong way (break it and place it again while looking toward the apparatus), when the apparatus is already crafting or still holds a finished item, when a pedestal already holds an item (clear the leftovers by hand), when there are fewer pedestals than the recipe needs, or when there is not enough Source nearby.
+
+A Provider on an Arcane Core that does nothing at all means the core has no apparatus to drive: the apparatus has to sit on the face the core was built against.
+
+</details>
+
+## Imbuement Chamber
+
+An Imbuement Chamber holds one item and draws Source into it over time. Most recipes are that item alone, and the rest also need an item on each Arcane Pedestal touching the chamber. Those pedestal items are never used up.
+
+### Setup
+
+<Steps>
+
+1. Put a Pattern Provider against any face of the chamber and fill it with Imbuement Patterns.
+2. Add an Import Card. The result sits in the input slot, and nothing more can be pushed until it is taken out.
+3. Keep Source Jars within two blocks of the chamber.
+4. Place Arcane Pedestals touching the chamber and put the recipe's items on them yourself. They stay there for every craft, so one chamber serves the recipes that share its pedestal items.
+
+</Steps>
+
+### Patterns
+
+Encode the reagent alone: a pattern that lists the pedestal items is refused, since they would leave the network for good. The Provider puts the reagent in and nothing else. The chamber finds the recipe from the reagent and the pedestal items, drains the Source and swaps the reagent for the result in place. A plain Processing Pattern works when its only input is the reagent and it matches exactly one imbuement recipe.
+
+Several addons register imbuement recipes that read their result off the item that went in, such as charging a charm or writing a spell onto a scroll. Those have no fixed output, so they stay manual. Addon recipes registered as plain imbuement recipes work with no extra support.
+
+<details>
+<summary>If nothing happens</summary>
+
+A push is refused when the chamber already holds an item (collect it, or let an Import Card do it), when the pedestals do not hold exactly this recipe's items, or when there is not enough Source within two blocks.
+
+</details>
+
+## Arcane Enchanting Matrix
+
+One block that replaces the Enchanting Apparatus with its ring of pedestals and the Imbuement Chamber with its pedestals, paying for each craft from its own Source store. It runs Apparatus and Imbuement Patterns, or plain Processing Patterns of either, including enchantments and armour upgrades one pattern per level.
+
+![Arcane Enchanting Matrix screen](/media/not-enough-patterns/magic-ars_nouveau-02-arcane-enchanting-matrix.webp)
+
+### Setup
+
+<Steps>
+
+1. Place the Matrix on a powered ME network. It takes up 15 channels by default, so anything above 8 needs a dense cable running to it.
+2. Give it Source. It holds up to 100,000 Source, shown in a gauge on the right of its screen, and a craft pays its full Source cost when it starts. Link Source Relays into it with a Dominion Wand. Source Jars within 10 blocks (`sourceJarRange`) are drawn from on their own. With Ars Énergistique installed, it draws Source stored in its ME network once the jars run dry (`meNetworkSource`). It only draws what its queued crafts still need, so a shared jar stays useful to other Ars machines.
+3. Seat an Ars Nouveau Core to set how fast it crafts and how much Source a craft costs. An Apparatus craft takes 210 ticks and an imbuement 100 ticks with no Core, a Mk II Core cuts both to 60% and a Mk III Core to 35%. Higher tiers also take Source off every craft. Pulling the Core puts the Matrix back to its base speed and Source cost.
+
+</Steps>
+
+### Behaviour
+
+- **Borrowed catalysts.** For an imbuement job the Matrix borrows one set of pedestal items from the ME network and shows them on the **Catalysts** shelf. That set serves every craft of the recipe and goes back to the network when no job has crafts of it left. With **Auto-Request Recipes** on, a missing pedestal item is crafted for you. The shelf holds two sets at once, and a third recipe waits until one comes back.
+- **Crafting by hand.** Find the recipe in the recipe viewer and press its transfer button, and every ingredient leaves your inventory at once. Shift queues as many crafts as your inventory can pay for, up to 64, and the result waits in the output buffer. Imbuement pedestal items come from the network or the input slots, never from your inventory, and Enchantments and Armour Upgrades are pattern only.
+- **Screen.** The readout names the craft, the queued jobs and the Source stored. The three buttons clear the pending jobs, empty the buffers into your inventory and open the guide, and emptying also hands back the catalyst shelf while no craft is running. Input slots only accept what the Matrix is short of, so a hopper can top it up without stuffing it. A Comparator beside it reads the output buffer, from 0 for nothing staged up to 15 when full.
+
+<details>
+<summary>If nothing happens</summary>
+
+- *No network power*: the Matrix needs a powered ME network before it starts anything.
+- *Waiting on Source*: the store can't pay for the next craft yet. It starts once enough Source arrives from a relay, a jar in reach or the network.
+- *Waiting on catalysts*: the imbuement recipe's pedestal items aren't on the shelf and couldn't be borrowed. Drop them in the input slots by hand when there is no network.
+- *Catalyst shelf full*: two other imbuement recipes hold their sets. The job starts once one is handed back.
+- *Output buffer full*: a finished craft with nowhere to go holds the machine at full progress until the buffer is cleared.
+- Only one recipe per result item can be queued at a time.
+
+</details>
+
+## Arcane Lectern
+
+A Storage Lectern presents its linked chests to Ars Nouveau as one inventory. The Arcane Lectern presents an ME network the same way, so anything that reads a neighbouring inventory can read the network instead.
+
+### Setup
+
+<Steps>
+
+1. Wire it into an ME network. It needs channels and power like any machine.
+2. Place it within `scribesTableRange` blocks (default 8) of a Scribes Table. Set a glyph recipe on the table as usual, and the Lectern sends the reagents the table is missing, all at once, and nothing between crafts.
+
+</Steps>
+
+### Behaviour
+
+- It is a read-only window onto the network: nothing is inserted through it, so anything going the other way needs its own route. It exposes an ordinary inventory, which Scribes Tables, Wixie Cauldrons, Starbuncles, Amethyst Golems and Item Detectors all read, and addon machines built on those get it too.
+- A Starbuncle in reach will haul network contents to wherever it was told to put things, so place the Lectern where you mean it to be read.
+- An Enchanting Wixie Cauldron is a Wixie Cauldron underneath, so a Lectern in reach supplies its apparatus ingredients without a pattern.
+- `maximumItemTypes` (default 1,024) caps how many item types it offers, and a lower cap is cheaper on a very large network.
+
+## Ritual Conductor
+
+Almost every ritual is a world effect with no result for a pattern to name. The Conductor keeps a Ritual Brazier supplied and lit.
+
+### Setup
+
+<Steps>
+
+1. Wire it into an ME network and place it within four blocks (`brazierRange`) of a Ritual Brazier. The nearest Brazier it can see is the one it drives.
+2. Right-click it to open its screen, where everything is configured:
+   - The list on the left holds every ritual registered on the server, addon rituals included. Click one to conduct it and click again to stop. Hovering a row gives its description and its Source cost per run.
+   - **Repeat** sets how long the Conductor waits after a ritual ends before starting the next. Left-click the arrows to step by five seconds, right-click to step by a minute.
+   - **Weather** and **Time** hold the next run back until the world agrees (clear, rain, thunder, day, night). A running ritual is never interrupted.
+   - **Output** decides whether the Conductor collects what the ritual leaves behind.
+   - The twelve augment slots are ghost slots. Click one with an item to feed that item on every run, and click it empty-handed to clear it. Two slots with the same item feed two of them.
+3. Build Source Jars around the Brazier, not the Conductor. The Conductor supplies no Source: a running ritual pulls its own from Source Jars in reach of the Brazier and stalls without them.
+
+</Steps>
+
+### How it runs
+
+Once a second, the Conductor checks its Brazier. If the Brazier is empty and conditions are met, it draws one matching tablet from the network and sets the ritual. If the ritual is set and unlit, it feeds each augment in turn and lights it once the ritual will start. While running, it waits. When the ritual ends the Brazier empties and the loop starts again with a fresh tablet. Every run costs a tablet, which is Ars Nouveau's own economy, so continuous automation means automating tablet production too.
+
+A redstone signal on the Conductor pauses it: it keeps watching but arms and lights nothing. A comparator reads what it is doing:
+
+| Signal | Meaning |
+|---|---|
+| 0 | No ritual set, or no Brazier in range |
+| 2 | Holding for its weather, time or repeat setting, or paused by redstone |
+| 5 | Waiting for a tablet to arrive in the network |
+| 10 | Armed, feeding augments or waiting on the ritual's own conditions, or the running ritual is out of Source |
+| 15 | The ritual is running |
+
+### Collecting output
+
+With **Output** on Collect, the Conductor takes a ritual's yield into the network two ways. It acts as an ordinary inventory, so a ritual that hands its yield to the Brazier's neighbours, such as Harvest, reaches the network when the Conductor sits against the Brazier. When a ritual finishes it also sweeps up what was dropped around the Brazier, as Dig, Disintegration and Awakening do. The sweep runs once per finished ritual, never skips items a player threw, and its reach is `collectionRadius`, where 0 turns it off.
+
+## Settings
+
+The Ars Nouveau settings are in `config/notenoughpatterns/nep-ars_nouveau.toml`, with the master switch `allow_ars_nouveau_module`.
+
+<details>
+<summary>Every option and its default</summary>
+
+Modules `enchantingApparatus` and `imbuementChamber` cover the real machines. Sections: `[arcaneLectern]` (`enabled`, `maximumItemTypes`, `idleMeNetworkDrain`, `scribesTableRange`), `[ritualConductor]` (`enabled`, `brazierRange`, `interval` of 20, `collectionRadius` of 4, `idleMeNetworkDrain`) and `[arcaneEnchantingMatrix]` (`enabled`, `craftTimePercent`, `enchantingApparatus`, `imbuementChamber`, `autoRequest`, `apparatusCraftTicks`, `imbuementCraftTicks`, `sourceJarRange`, `meNetworkSource`, `meNetworkDrain`, `idleMeNetworkDrain`, `meNetworkChannels`).
+
+</details>

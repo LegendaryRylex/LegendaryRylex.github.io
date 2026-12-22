@@ -5,6 +5,8 @@ sidebar:
   order: 3
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
 The Machine Hub stands in front of a machine whose inventories are spread over several blocks. Link its hatches, ports and buffers to the Hub, put a Pattern Provider against the Hub, and the whole machine looks like one inventory to your network.
 
 ![Machine Hub](/media/not-enough-patterns/core-01-machine-hub.webp)
@@ -41,6 +43,21 @@ The Linker also sets up several NEP Controllers, such as the Sequenced Assembly 
 
 Sneak and use a wrench on a Hub to take it back once it is set up. The Hub goes into your inventory with every link and every setting, and placing it again restores each link still in range. Breaking the Hub instead gives you a plain one with nothing remembered.
 
+Removed links and the Linker's role cycling differ between versions:
+
+<Tabs syncKey="mc">
+<TabItem label="1.21.1">
+
+A link you remove with the cross stays out of later scans. The Linker cycles its role when used in the air, or when used on a block while sneaking.
+
+</TabItem>
+<TabItem label="26.1.2">
+
+A later scan proposes a removed link again. Sneak and use the Linker in the air to pick a role.
+
+</TabItem>
+</Tabs>
+
 ## Input and output
 
 - **Input** inventories receive ingredients. Nothing is ever taken back out of one, so a provider can't undo its own delivery halfway through a craft.
@@ -68,7 +85,7 @@ It is a real device on the ME network, so it needs power and channels. By defaul
 
 It can't invent an inventory either. A machine whose parts expose nothing has nothing to link.
 
-For machines NEP drives directly, such as the Immersive Engineering Arc Furnace, the Hub hands each pattern that machine takes to it whole and sends any other pattern to the Hub's remaining inputs as raw items and fluids.
+For machines NEP drives directly, the Hub hands each pattern that machine takes to it whole and sends any other pattern to the Hub's remaining inputs as raw items and fluids.
 
 ## Related settings
 

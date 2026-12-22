@@ -5,7 +5,7 @@ sidebar:
   order: 12
 ---
 
-Everything here is optional. NEP needs Applied Energistics 2, and GeckoLib on 1.21.1.
+Everything here is optional. NEP only needs Applied Energistics 2.
 
 ## Pattern providers
 
@@ -22,7 +22,7 @@ The Import Card slots into AE2's own Pattern Provider, in block and cable form, 
 Expanded AE, MEGA Cells, Applied Create and the AE2 Draconic Fusion Autocrafter support is 1.21.1 only. Advanced AE and ExtendedAE are on both versions.
 :::
 
-The ME Draconic Pattern Provider hands its jobs to a Fusion Crafting Core rather than an adjacent machine, so the card has nothing to collect from it. For fusion crafting that returns its own results, use the [Injector Fusion Matrix](/not-enough-patterns/tech-mods/) instead. A Fusion Crafting Pattern inside such a provider is also out of NEP's hands.
+The ME Draconic Pattern Provider hands its jobs to a Fusion Crafting Core rather than an adjacent machine, so the card has nothing to collect from it. For fusion crafting that returns its own results, use the [Injector Fusion Matrix](/not-enough-patterns/integrations/draconic-evolution/) instead. A Fusion Crafting Pattern inside such a provider is also out of NEP's hands.
 
 ExtendedAE's pattern view hotkey opens NEP pattern types.
 
@@ -30,7 +30,7 @@ ExtendedAE's pattern view hotkey opens NEP pattern types.
 
 - **AE2WTLib.** Wireless terminals encode NEP patterns, and a wireless terminal counts as part of the network it is linked to for the [Pattern Decoder](/not-enough-patterns/getting-started/). Both versions.
 - **AE2 Lightning Tech.** The Tianshu Pattern Encoding Terminal, its wireless form included, encodes NEP pattern types as AE2's own terminal does. 1.21.1 only.
-- **AE2 Thunderbolt.** NEP supports its channel and network calculations. Both versions.
+- **AE2 Thunderbolt.** NEP supports its channel and network calculations. Both versions. On 1.21.1, Thunderbolt 1.x and 2.x both work.
 
 ## Recipe viewers
 
@@ -43,8 +43,8 @@ Machines and items turned off in the config leave JEI and read "Disabled in conf
 - **Jade.** Shows status, active outputs, missing materials, stress draw and craft progress on NEP machines. 1.21.1 only.
 - **Ars Énergistique.** Lets the Arcane Enchanting Matrix draw Source stored in the ME network. 1.21.1 only.
 - **Sable.** Every NEP block works aboard a Sable sub-level, which is what Create: Aeronautics builds its ships from. Screens stay open while the deck moves, the Linker draws its Sequenced Assembly overlay on the ship, and assembling a ship around a machine no longer duplicates what it held. Links have to stay on one sub-level, so a Controller can't drive a machine on a different ship or on the ground below. NEP reaches Sable through Sable Companion, which Sable ships with itself, so nothing changes on installs without it. 1.21.1 only.
-- **Create: New Age.** Its Energisers count as stations on a Sequenced Assembly line, and Energising steps cost Forge Energy in the Assembly Matrix. See [Create](/not-enough-patterns/create/).
-- **Oritech Things.** Its Accelerator Magnetic Field and tiered addons work with the Particle Collision Controller and Matrix. See [Tech machines](/not-enough-patterns/tech-mods/).
+- **Create: New Age.** Its Energisers count as stations on a Sequenced Assembly line, and Energising steps cost Forge Energy in the Assembly Matrix. See [Create](/not-enough-patterns/integrations/create/).
+- **Oritech Things.** Its Accelerator Magnetic Field and tiered addons work with the Particle Collision Controller and Matrix. See [Oritech](/not-enough-patterns/integrations/oritech/).
 
 ## In-game guide
 
