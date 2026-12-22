@@ -134,7 +134,7 @@ Small round badges for a corner of a quest, in `questaddons:textures/quests/fram
 - **Skip confirmations.** Hold Shift to skip any confirmation screen, or press Enter to accept one.
 - **Toggle Optional.** Hover a task or quest and press the key to make it optional or required.
 - **Split View.** Open a second chapter side by side or stacked, with both halves editable, from the Split View side button (right-click to stack) or its keys. It stays open through a trip to the recipe viewer.
-- **Give Smart Filter.** Right-click a quest to get an FTB Filter System smart filter matching its item tasks. From your inventory, the Smart Filter key matches your hotbar, or your whole inventory with Shift.
+- **Give Smart Filter.** Right-click a quest to get an FTB Filter System smart filter matching its item tasks. The Smart Filter key does the same for the open quest.
 
 :::note[Only on Minecraft 26.1.2]
 Enchantments on quest items save in alphabetical order. FTB Quests on its own can write them in a different order after each restart, which shows up as changes in Git.

@@ -12,7 +12,7 @@ Set them in Controls under Quest Addons. Editing keys need edit mode.
 | Box Select | Left Shift | Hold and drag to select quests, as the middle mouse button does. |
 | Move Selection | Left Shift | Hold and click a quest or chapter image to move the selection. |
 | Toggle Optional | O | Makes the task or quest under the cursor optional or required. |
-| Smart Filter | Numpad + | Gives a smart filter for the open quest, or for your hotbar from the inventory. |
+| Smart Filter | Numpad + | Gives a smart filter for the open quest. |
 | Split View | Numpad / | Opens a second chapter side by side. Press again to close. |
 | Split View Stacked | Alt + Numpad / | Opens a second chapter above the current one. |
 | Theme Editor | None | Opens or closes the theme editor in the quest book. |

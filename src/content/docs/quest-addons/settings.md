@@ -17,7 +17,7 @@ All start on except Client Only.
 ## Optional mods
 
 - **GuideMe** and **Patchouli**: Their link buttons.
-- **FTB Filter System**: Smart filters (quest editing permission needed).
+- **FTB Filter System**: Smart filters (quest editing permission needed). Needs 21.1.5 or newer on 1.21.1, and 26.1.2.3 or newer on 26.1.2.
 - **JEI**: The Recipe Type and Recipe ID lists on 1.21.1; recipe links and the JEI search mode for items and fluids on 26.1.2.
 - **FTB XMod Compat**: GuideMe and Patchouli links. On 26.1.2 also opening recipes from item and fluid names.
 - **NEI Features for JEI**: Its keys in the quest book, and on 26.1.2 on pinned quests too.
