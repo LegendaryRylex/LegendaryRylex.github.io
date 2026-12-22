@@ -1,0 +1,69 @@
+---
+title: Printers and modes
+description: Both printers, the placement modes, what a print costs and what it leaves out.
+sidebar:
+  order: 2
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+## Handheld Structure Printer
+
+It prints the whole structure at once with blocks from your inventory. If anything is missing, it prints nothing and shows what you need. By default it handles 512 blocks, 16 blocks on the longest side, within 32 blocks of you.
+
+## Structure Printer
+
+The printer block handles bigger structures: 32,768 blocks and 48 on the longest side, within 64 blocks of the printer. It places 4 blocks per tick and needs no power.
+
+<Steps>
+
+1. Put chests or other storage against the printer and fill them with the blocks you need.
+2. Open the printer and press **Choose structure**.
+3. Pick a structure and press **Position**. You don't need to hold anything to place this preview.
+4. Lock the preview, then use again to start the job.
+
+</Steps>
+
+![Printer waiting for blocks](/media/guideme-structure-printer/04-printer-block.webp)
+
+If a block runs out, the printer places everything else, shows what's missing and waits. Its front glows and the house on its page draws itself only while it's printing, so you can tell from outside when it has stopped. The job belongs to whoever started it and pauses while they're offline. The printer also waits while part of the area isn't loaded.
+
+Any storage that pipes can use works. An ME Interface supplies only the items stocked in its slots, not the whole network.
+
+![Finished print](/media/guideme-structure-printer/05-printed.webp)
+
+## Placement modes
+
+| Mode | What happens to blocks in the way |
+|---|---|
+| **Place** | Nothing. It refuses to print until the space is clear. |
+| **Replace** | They're broken with your best tool, which wears down as usual. You keep the drops. |
+| **Overwrite** | Everything in the structure's box is deleted, and you get nothing back. |
+
+Replace has two areas. **Blocks only** breaks what stands where a block goes, and **Whole box** clears the empty spots too. Replace refuses if none of your tools can harvest a block. The Structure Printer uses the tool in its own slot and puts the drops in the storage next to it.
+
+Both Replace and Overwrite ask you first when a block with contents, such as a chest, is in the way. No mode removes bedrock, command blocks or anything else in the protected tag.
+
+## Cost
+
+You pay one item for each block, and two for a double slab. Creative mode is free. A block that already stands in the right place costs nothing.
+
+- **Exact blocks** uses only what the guide shows.
+- **Substitutes** also accepts similar blocks, such as other planks or wool colours. The block you pay with is the one that gets placed.
+- Renamed items and items that hold something, such as a filled shulker box, are never used.
+
+## What a print leaves out
+
+- Contents and settings aren't copied. Chests arrive empty, and machines have no filters, upgrades or patterns. An AE2 annihilation plane without its filter breaks anything it can store, so set up a printed farm before you power it.
+- Crops start at their first stage, and cauldrons and similar blocks start empty.
+- Farmland and dirt paths cost dirt.
+- Entities such as item frames, water, lava and blocks with no item can't be printed. The printer lists the blocks and asks before it skips them.
+- Waterlogged blocks are printed dry.
+
+:::caution
+Mirroring can break a multiblock whose shape has a left and a right side. Rotating is safer.
+:::
+
+## Applied Energistics 2
+
+Cables, buses, terminals, other cable parts and facades are printed on their cables. Each one is part of the cost.

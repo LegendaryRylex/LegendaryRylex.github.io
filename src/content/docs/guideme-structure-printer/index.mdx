@@ -1,0 +1,62 @@
+---
+title: GuideMe Structure Printer
+description: Prints structures from GuideMe guide pages into the world with real blocks.
+sidebar:
+  label: Overview
+  order: 1
+---
+
+import { CardGrid, LinkButton, LinkCard, Steps } from '@astrojs/starlight/components';
+
+GuideMe Structure Printer builds the structures you see in GuideMe guide pages. Press the print button on a scene, line up the preview and print it into the world with blocks you own. It works with every mod whose guide uses GuideMe. It runs on NeoForge for Minecraft 1.21.1 and 26.1.2, and needs GuideMe.
+
+<LinkButton href="https://github.com/LegendaryRylex/guideme-structure-printer">GitHub</LinkButton>
+
+![Print button on a guide scene](/media/guideme-structure-printer/01-guide-button.webp)
+
+<CardGrid>
+  <LinkCard title="Printers and modes" href="/guideme-structure-printer/printers/" description="Both printers, the placement modes, the cost and what a print leaves out." />
+  <LinkCard title="Settings and servers" href="/guideme-structure-printer/settings/" description="Every setting, the block tags, strict mode and the command." />
+</CardGrid>
+
+## Printing a structure
+
+<Steps>
+
+1. Hold a Handheld Structure Printer and open a guide page.
+2. Press the print button beside the scene. The structure is saved to your list, and its preview appears in the world.
+3. Look where you want it and use the printer to lock the preview.
+4. Rotate, mirror or move the preview until it fits.
+5. Use the printer again to print.
+
+</Steps>
+
+If you press the print button without a printer in your hand, the structure is only saved. Sneak and use the Handheld Structure Printer to open the structure list later.
+
+![Preview of a structure](/media/guideme-structure-printer/02-preview.webp)
+
+A green box means the preview is locked. Blocks in the way are outlined in red.
+
+## Choosing a structure
+
+![Structure list](/media/guideme-structure-printer/03-choose-structure.webp)
+
+**Saved** holds the structures you saved. **Browse** lists every structure in the guides you have installed. Drag the 3D view to turn it and scroll to zoom. The icons below it are the cost. Hover over **Not printed** to see what will be left out.
+
+A saved structure is a link to its guide page. If a guide update removes the scene, the entry says so. The list is stored on your computer, so it follows you between worlds and servers.
+
+## Crafting
+
+The Handheld Structure Printer takes 4 iron ingots, 2 redstone dust, an ender pearl, a book and a dispenser. The Structure Printer takes 4 blocks of iron, 2 pistons, an observer, a wooden chest and a Handheld Structure Printer.
+
+## Keybinds
+
+These work while a preview is showing. You can change them in Controls.
+
+| Key | Action |
+|---|---|
+| R | Rotate the preview |
+| M | Mirror the preview |
+| Backspace | Let go of the preview |
+| Arrow keys | Move the preview away, closer, left or right |
+| Page Up, Page Down | Move the preview up or down |
