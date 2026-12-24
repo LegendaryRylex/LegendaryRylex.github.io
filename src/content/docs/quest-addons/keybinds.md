@@ -22,8 +22,6 @@ Set them in Controls under Quest Addons. Editing keys need edit mode.
 | Quest Review: Resume | R | Resumes the quest review, and reopens the quest book when it is closed. |
 | Quest Review: Next Quest | N | Moves the review to the next quest. |
 | Quest Review: Previous Quest | None | Moves the review back one quest. |
-| Description Editor: Add Note | Alt + N | Puts `&eNote&r: ` at the cursor. |
-| Description Editor: Add Tip | Alt + . | Puts `&7&o` at the cursor. |
 | Description Editor: Insert ... | Key Name Alt + K, Command Link Alt + C, Copy Link Alt + L, GuideMe Link Alt + G, Patchouli Link Alt + P, the rest None | Opens that insert button. |
 
 :::note[Only on Minecraft 26.1.2]

@@ -11,7 +11,7 @@ sidebar:
 
 - **Insert buttons** for keybindings, command links, copy links, fonts, inline and side images, and GuideMe and Patchouli links. Links, tooltips and formatting wrap the selected text, even inside existing JSON text. A selection over several lines wraps each line on its own. Quest, GuideMe and Patchouli links come with a Go to hover.
 - **Fonts** come from a list that previews each one.
-- **Add Note and Add Tip** put `&eNote&r: ` or `&7&o` at the cursor.
+- **Custom** holds your own preset text entries, see [Custom entries](#custom-entries).
 - **Search by mod.** Type `@` and a mod ID or name in a menu's search box to list only that mod's entries, as in JEI. Add more words to narrow it down, such as `@jei bookmark`.
 
 :::note[Only on Minecraft 1.21.1]
@@ -24,6 +24,24 @@ sidebar:
 - **Recipe links.** Pick an item or fluid, then one of the recipes that make it, each shown with its machine's icon. The name goes in as a link to that recipe.
 - **Live Preview** shows the finished description beside the text, at quest window width. It updates as you type, follows the page the cursor is on and shows hover text. Its key starts unbound.
 :::
+
+## Custom entries
+
+The Custom button lists preset text you saved yourself. Pick an entry to put its text at the cursor, in front of the selection if there is one. It starts with two entries: Note (`&eNote&r: `, `Alt + N`) and Tip (`&7&o`, `Alt + .`).
+
+- **Add Entry.** Highlight the text you want in the editor, then pick Add Entry. With nothing highlighted, the editor asks you to highlight the text and press `Enter`, or `Esc` to cancel. The text is copied as it is, `&` codes included.
+- **Name and keybind.** The entry gets a name, and a keybind if you want one. A keybind needs `Ctrl` or `Alt`, or an F key, so it can't get in the way of typing. It can't be a key the editor or another entry already uses.
+- **Remove Entry** deletes an entry. To change a name or keybind, remove the entry and add it again, or edit the file.
+- **Where they are saved.** `config/questaddons/custom_snippets.json` in the instance, so each instance has its own entries and a server never sees them.
+
+```json title="custom_snippets.json"
+{
+  "entries": [
+    { "name": "Note", "text": "&eNote&r: ", "key": "key.keyboard.n", "modifiers": ["alt"] },
+    { "name": "Tip", "text": "&7&o" }
+  ]
+}
+```
 
 ## JSON Fixer and JSON Remover
 
